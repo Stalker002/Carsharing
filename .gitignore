@@ -89,3 +89,7 @@ Carsharing/.dotnet/.dotnet/
 /docs
 /Mobile/carsharing-tests.binlog
 /Mobile/dotnet-test-output.txt
+
+# .NET tools and local cache
+.dotnet/
+*.binlog

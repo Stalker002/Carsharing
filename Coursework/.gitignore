@@ -1,0 +1,11 @@
+# Temporary debug images, logs, and artifacts
+debug_*.png
+test_board_*.png
+extracted_test_image*.*
+extracted_images/
+carsharing-tests.binlog
+dotnet-test-output.txt
+pagemap.json
+scratch_sdt.xml
+__pycache__/
+.vs/
