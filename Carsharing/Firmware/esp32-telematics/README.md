@@ -86,6 +86,10 @@ X-Device-Key: {TELEMATICS_DEVICE_KEY}
 
 Для `SetTelemetryInterval` прошивка принимает `payload.intervalSeconds` от backend и также поддерживает `payload.intervalMs` для совместимости с MQTT-контрактом.
 
+## Офлайн-буфер телеметрии (LittleFS)
+
+При временном отсутствии Wi-Fi, GPRS (SIM800L) или недоступности HTTP API (`ENABLE_OFFLINE_BUFFER 1`) пакеты телеметрии автоматически сохраняются в кольцевую FIFO-очередь на `LittleFS` (`/telq/*.json`, до `OFFLINE_BUFFER_MAX_ITEMS` = `100` пакетов; при переполнении вытесняется самый старый). После восстановления связи накопленные пакеты отправляются на `/api/telematics/ingest/http` строго по порядку с интервалом `OFFLINE_FLUSH_INTERVAL_MS` (`2000` мс), и удаляются с flash только после HTTP `2xx`.
+
 ## Контракт MQTT
 
 Чтобы использовать MQTT вместо HTTP, установите:

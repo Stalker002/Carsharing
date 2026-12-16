@@ -69,10 +69,11 @@ python D:\Carsharing\Carsharing\Firmware\esp32-telematics\tools\mock_telematics_
    - покрутите потенциометр `pot_battery` (изменится `batteryVoltage`);
    - переключайте `sw_ignition` (включает/выключает зажигание и скорость);
    - переключайте `sw_gps` (включает/выключает NMEA-поток в `TinyGPSPlus`, проверка `fix` и `stale`);
-   - нажмите синюю кнопку `LOCK/UNLOCK` или отправьте `open` / `close` из Serial Monitor либо `mock_telematics_server.py` и наблюдайте срабатывание `relay_lock` на 700 мс.
+   - нажмите синюю кнопку `LOCK/UNLOCK` или отправьте `open` / `close` из Serial Monitor либо `mock_telematics_server.py` и наблюдайте срабатывание `relay_lock` на 700 мс;
+   - проверьте офлайн-буфер LittleFS: введите `offline test` (поставит пакет в очередь), `offline` (покажет размер) и `offline flush` (либо оставьте запущенным — очередь дошлётся автоматически каждые 2 с при активном `TelematicsService`).
 
 ### Команды в Wokwi Serial Monitor
 
 ```text
-help | status | open | close | engine on | engine off | hazard on | hazard off | gps on | gps off | can <spd> <fuel> <ign> | send | reboot
+help | status | open | close | engine on | engine off | hazard on | hazard off | gps on | gps off | can <spd> <fuel> <ign> | send | offline [test|flush|clear] | reboot
 ```
