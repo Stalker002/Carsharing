@@ -19,6 +19,12 @@ public static class ServiceCollectionExtensions
         services.AddApiClient<BillService>();
         services.AddApiClient<PaymentService>();
 
+        services.AddHttpClient<TelematicsService>(client =>
+        {
+            client.BaseAddress = new Uri(ApiConfig.TelematicsBaseUrl);
+            client.Timeout = TimeSpan.FromSeconds(5);
+        });
+
         return services;
     }
 

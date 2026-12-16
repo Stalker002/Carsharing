@@ -3,10 +3,14 @@ namespace CarsharingMobile.Extensions;
 public static class ApiConfig
 {
     public const string DefaultPort = "5078";
+    public const string DefaultTelematicsPort = "5007";
     public const string DefaultLocalIpAddress = "10.252.11.227";
 
     public static string Port =>
         Preferences.Default.Get("ApiPort", DefaultPort);
+
+    public static string TelematicsPort =>
+        Preferences.Default.Get("TelematicsPort", DefaultTelematicsPort);
 
     public static string HostIp
     {
@@ -29,6 +33,18 @@ public static class ApiConfig
     }
 
     public static string BaseUrl => $"http://{HostIp}:{Port}/";
+
+    public static string TelematicsBaseUrl
+    {
+        get
+        {
+            var customUrl = Preferences.Default.Get("TelematicsBaseUrl", string.Empty);
+            if (!string.IsNullOrWhiteSpace(customUrl))
+                return customUrl.EndsWith('/') ? customUrl : customUrl + "/";
+
+            return $"http://{HostIp}:{TelematicsPort}/";
+        }
+    }
 
     public static string? NormalizeMediaUrl(string? url)
     {
