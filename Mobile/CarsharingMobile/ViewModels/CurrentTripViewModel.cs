@@ -9,13 +9,17 @@ using CarsharingMobile.Views;
 
 namespace CarsharingMobile.ViewModels;
 
-public partial class CurrentTripViewModel(TripService tripService) : ObservableObject
+public partial class CurrentTripViewModel(
+    TripService tripService,
+    TelematicsService telematicsService) : ObservableObject
 {
     private static readonly TimeSpan TrackingInterval = TimeSpan.FromSeconds(12);
     private const double MinDistanceForSyncMeters = 15;
     private CancellationTokenSource? _trackingCts;
     private IDispatcherTimer? _dashboardTimer;
     private Location? _lastSentLocation;
+    private Guid? _telematicsDeviceId;
+    private int _telematicsTickCounter;
 
     [ObservableProperty] public partial bool IsBusy { get; set; }
     [ObservableProperty] public partial bool IsRefreshing { get; set; }
@@ -33,12 +37,19 @@ public partial class CurrentTripViewModel(TripService tripService) : ObservableO
     [ObservableProperty] public partial string LastSyncText { get; set; } = "Ещё не синхронизировано";
     [ObservableProperty] public partial string TrackingStatusText { get; set; } = "Трекинг не запущен";
     [ObservableProperty] public partial bool HasActiveTrip { get; set; }
+    [ObservableProperty] public partial bool HasTelematicsDevice { get; set; }
+    [ObservableProperty] public partial bool IsSendingTelematicsCommand { get; set; }
+    [ObservableProperty] public partial string TelematicsDeviceText { get; set; } = "Бортовой блок не найден";
+    [ObservableProperty] public partial string TelematicsStatusText { get; set; } = "Ожидание ответа от TelematicsService";
+    [ObservableProperty] public partial string TelematicsTelemetryText { get; set; } = "АКБ: - • Топливо: - • Зажигание: - • GPS: -";
+    [ObservableProperty] public partial string TelematicsCommandStatusText { get; set; } = string.Empty;
 
     public CurrentTripDto? CurrentTrip { get; private set; }
 
     public async Task InitializeAsync()
     {
         await LoadCurrentTripAsync();
+        await RefreshTelematicsAsync();
         StartTracking();
         StartDashboardTimer();
     }
@@ -62,6 +73,7 @@ public partial class CurrentTripViewModel(TripService tripService) : ObservableO
         try
         {
             await LoadCurrentTripAsync();
+            await RefreshTelematicsAsync();
         }
         finally
         {
@@ -390,9 +402,114 @@ public partial class CurrentTripViewModel(TripService tripService) : ObservableO
         UpdateDashboard();
     }
 
+    [RelayCommand]
+    private Task UnlockCarAsync() => SendTelematicsCommandAsync("OpenLock", "Открытие дверей");
+
+    [RelayCommand]
+    private Task LockCarAsync() => SendTelematicsCommandAsync("CloseLock", "Закрытие дверей");
+
+    [RelayCommand]
+    private Task EnableEngineAsync() => SendTelematicsCommandAsync("EnableEngine", "Разблокировка двигателя");
+
+    [RelayCommand]
+    private Task DisableEngineAsync() => SendTelematicsCommandAsync("DisableEngine", "Блокировка двигателя");
+
+    [RelayCommand]
+    private Task PingTelematicsAsync() => SendTelematicsCommandAsync("RequestDiagnostics", "Запрос телеметрии");
+
+    private async Task RefreshTelematicsAsync()
+    {
+        try
+        {
+            var devices = await telematicsService.GetDevicesAsync();
+            var device = devices.FirstOrDefault();
+            if (device == null)
+            {
+                _telematicsDeviceId = null;
+                HasTelematicsDevice = false;
+                TelematicsDeviceText = "Бортовой блок ESP32 не зарегистрирован";
+                TelematicsStatusText = $"Проверьте TelematicsService ({Extensions.ApiConfig.TelematicsBaseUrl})";
+                TelematicsTelemetryText = "АКБ: - • Топливо: - • Зажигание: - • GPS: -";
+                return;
+            }
+
+            _telematicsDeviceId = device.Id;
+            HasTelematicsDevice = true;
+            TelematicsDeviceText = string.IsNullOrWhiteSpace(device.Name)
+                ? $"ESP32 ({device.Id.ToString()[..8]})"
+                : device.Name!;
+
+            var stateTask = telematicsService.GetDeviceStateAsync(device.Id);
+            var packetTask = telematicsService.GetLatestPacketAsync(device.Id);
+            await Task.WhenAll(stateTask, packetTask);
+
+            var state = stateTask.Result;
+            var packet = packetTask.Result;
+
+            var isOnline = state?.IsOnline == true;
+            var gpsText = state?.GpsFix == true ? "GPS Fix" : "Нет GPS Fix";
+            var seenText = state?.LastSeenAtUtc is { } seen
+                ? seen.ToLocalTime().ToString("HH:mm:ss")
+                : "-";
+            TelematicsStatusText = $"{(isOnline ? "Онлайн" : "Офлайн")} • {gpsText} • Пакет: {seenText}";
+
+            if (packet == null)
+            {
+                TelematicsTelemetryText = "Пакетов телеметрии пока нет";
+            }
+            else
+            {
+                var battery = packet.BatteryVoltage.HasValue ? $"{packet.BatteryVoltage.Value:0.0} В" : "-";
+                var fuel = packet.FuelLevelPercent.HasValue ? $"{packet.FuelLevelPercent.Value:0}%" : "-";
+                var ign = packet.IgnitionOn.HasValue ? (packet.IgnitionOn.Value ? "Вкл" : "Выкл") : "-";
+                var speed = packet.CanSpeedKmh ?? packet.GpsSpeedKmh;
+                var speedText = speed.HasValue ? $"{speed.Value:0} км/ч" : "-";
+                TelematicsTelemetryText = $"АКБ: {battery} • Топливо: {fuel} • Зажиг.: {ign} • Скор.: {speedText}";
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Ошибка обновления телематики: {ex.Message}");
+        }
+    }
+
+    private async Task SendTelematicsCommandAsync(string commandType, string displayTitle)
+    {
+        if (IsSendingTelematicsCommand)
+            return;
+
+        if (!_telematicsDeviceId.HasValue)
+        {
+            await RefreshTelematicsAsync();
+        }
+
+        if (!_telematicsDeviceId.HasValue)
+        {
+            TelematicsCommandStatusText = "ESP32 недоступен: не найден в TelematicsService";
+            return;
+        }
+
+        try
+        {
+            IsSendingTelematicsCommand = true;
+            TelematicsCommandStatusText = $"{displayTitle}: отправка...";
+
+            var (cmd, error) = await telematicsService.SendCommandAsync(_telematicsDeviceId.Value, commandType);
+            TelematicsCommandStatusText = cmd != null
+                ? $"{displayTitle}: команда {cmd.Type} поставлена в очередь ESP32 ({DateTime.Now:HH:mm:ss})"
+                : $"{displayTitle}: ошибка ({error})";
+
+            await RefreshTelematicsAsync();
+        }
+        finally
+        {
+            IsSendingTelematicsCommand = false;
+        }
+    }
+
     private void StartDashboardTimer()
     {
-        if (!HasActiveTrip || CurrentTrip == null)
+        if ((!HasActiveTrip || CurrentTrip == null) && !HasTelematicsDevice)
         {
             StopDashboardTimer();
             return;
@@ -423,6 +540,13 @@ public partial class CurrentTripViewModel(TripService tripService) : ObservableO
     private void OnDashboardTimerTick(object? sender, EventArgs e)
     {
         UpdateDashboard();
+
+        _telematicsTickCounter++;
+        if (_telematicsTickCounter >= 5)
+        {
+            _telematicsTickCounter = 0;
+            _ = RefreshTelematicsAsync();
+        }
     }
 
     private static decimal CalculateCurrentCost(CurrentTripDto trip, TimeSpan timePassed)

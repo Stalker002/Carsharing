@@ -215,6 +215,104 @@
                                     </VerticalStackLayout>
                                 </Border>
 
+                                <!--  Блок телеметрии и управления ESP32  -->
+                                <Border
+                                    Padding="14"
+                                    BackgroundColor="#EEF4FF"
+                                    Stroke="#D5E3FF"
+                                    StrokeShape="RoundRectangle 14"
+                                    StrokeThickness="1">
+                                    <VerticalStackLayout Spacing="10">
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="16"
+                                            Text="Управление автомобилем (ESP32)"
+                                            TextColor="{StaticResource TextDark}" />
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="13"
+                                            Text="{Binding TelematicsDeviceText}"
+                                            TextColor="{StaticResource Primary}" />
+                                        <Label
+                                            FontSize="12"
+                                            Text="{Binding TelematicsStatusText}"
+                                            TextColor="{StaticResource TextDark}" />
+                                        <Label
+                                            FontSize="12"
+                                            Text="{Binding TelematicsTelemetryText}"
+                                            TextColor="{StaticResource TextGray}" />
+
+                                        <Grid
+                                            ColumnDefinitions="*, *"
+                                            ColumnSpacing="8"
+                                            RowDefinitions="Auto, Auto"
+                                            RowSpacing="8">
+                                            <Button
+                                                Grid.Row="0"
+                                                Grid.Column="0"
+                                                BackgroundColor="{StaticResource Primary}"
+                                                Command="{Binding UnlockCarCommand}"
+                                                CornerRadius="10"
+                                                FontSize="13"
+                                                HeightRequest="42"
+                                                IsEnabled="{Binding HasTelematicsDevice}"
+                                                Text="Открыть двери"
+                                                TextColor="White" />
+                                            <Button
+                                                Grid.Row="0"
+                                                Grid.Column="1"
+                                                BackgroundColor="#475569"
+                                                Command="{Binding LockCarCommand}"
+                                                CornerRadius="10"
+                                                FontSize="13"
+                                                HeightRequest="42"
+                                                IsEnabled="{Binding HasTelematicsDevice}"
+                                                Text="Закрыть двери"
+                                                TextColor="White" />
+                                            <Button
+                                                Grid.Row="1"
+                                                Grid.Column="0"
+                                                BackgroundColor="#15803D"
+                                                Command="{Binding EnableEngineCommand}"
+                                                CornerRadius="10"
+                                                FontSize="13"
+                                                HeightRequest="42"
+                                                IsEnabled="{Binding HasTelematicsDevice}"
+                                                Text="Двигатель ВКЛ"
+                                                TextColor="White" />
+                                            <Button
+                                                Grid.Row="1"
+                                                Grid.Column="1"
+                                                BackgroundColor="#B91C1C"
+                                                Command="{Binding DisableEngineCommand}"
+                                                CornerRadius="10"
+                                                FontSize="13"
+                                                HeightRequest="42"
+                                                IsEnabled="{Binding HasTelematicsDevice}"
+                                                Text="Двигатель БЛОК"
+                                                TextColor="White" />
+                                        </Grid>
+
+                                        <Button
+                                            BackgroundColor="White"
+                                            BorderColor="{StaticResource Primary}"
+                                            BorderWidth="1"
+                                            Command="{Binding PingTelematicsCommand}"
+                                            CornerRadius="10"
+                                            FontSize="13"
+                                            HeightRequest="38"
+                                            IsEnabled="{Binding HasTelematicsDevice}"
+                                            Text="Запросить диагностику ESP32"
+                                            TextColor="{StaticResource Primary}" />
+
+                                        <Label
+                                            FontSize="12"
+                                            IsVisible="{Binding TelematicsCommandStatusText, Converter={StaticResource StringNotEmptyConverter}}"
+                                            Text="{Binding TelematicsCommandStatusText}"
+                                            TextColor="{StaticResource Primary}" />
+                                    </VerticalStackLayout>
+                                </Border>
+
                                 <Border
                                     Padding="14"
                                     BackgroundColor="#FFF3F3"
