@@ -51,8 +51,8 @@
 ```cpp
 #define TELEMATICS_TRANSPORT_HTTP 1
 #define ENABLE_SIM800_TRANSPORT 1
-#define SIM800_RX_PIN 27
-#define SIM800_TX_PIN 26
+#define SIM800_RX_PIN 26
+#define SIM800_TX_PIN 27
 #define SIM800_APN "internet.life.com.by"
 ```
 
@@ -208,17 +208,17 @@ Telemetry публикуется как JSON со схемой верхнего 
 
 | Назначение | GPIO |
 | --- | --- |
-| GPS RX | 17 |
-| GPS TX | 16 |
-| SIM800 RX | 27 |
-| SIM800 TX | 26 |
+| GPS RX | 16 |
+| GPS TX | 17 |
+| SIM800 RX | 26 |
+| SIM800 TX | 27 |
 | Lock relay / central lock IN1 | 18 |
 | Hazard relay IN2 | 19 |
 | Engine relay | disabled |
 | Status LED | 2 |
 | Battery ADC | 34 |
-| CAN TX | 4 |
-| CAN RX | 5 |
+| CAN RX | 4 |
+| CAN TX | 5 |
 
 ## GPS и CAN/TWAI
 

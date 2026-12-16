@@ -105,18 +105,18 @@ ESP32 взаимодействует только с `Telematics/IoT Service` ч
 
 | Назначение | GPIO |
 | --- | --- |
-| GPS RX | 17 |
-| GPS TX | 16 |
-| SIM800 RX | 27 |
-| SIM800 TX | 26 |
+| GPS RX | 16 |
+| GPS TX | 17 |
+| SIM800 RX | 26 |
+| SIM800 TX | 27 |
 | Lock relay / central lock IN1 | 18 |
 | Unlock relay | 18 |
 | Hazard relay IN2 | 19 |
 | Engine relay | disabled |
 | Status LED | 2 |
 | Battery ADC | 34 |
-| CAN TX | 4 |
-| CAN RX | 5 |
+| CAN RX | 4 |
+| CAN TX | 5 |
 
 Пины должны быть вынесены в конфигурационный файл и не должны быть жестко зашиты в бизнес-логике прошивки.
 
