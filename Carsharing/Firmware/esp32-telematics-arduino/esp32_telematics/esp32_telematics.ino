@@ -71,7 +71,13 @@ void setRelay(int8_t pin, bool enabled) {
     if (pin < 0) {
         return;
     }
+#ifdef RELAY_ACTIVE_LOW
+    const uint8_t activeLevel = RELAY_ACTIVE_LOW ? LOW : HIGH;
+    const uint8_t inactiveLevel = RELAY_ACTIVE_LOW ? HIGH : LOW;
+    digitalWrite(pin, enabled ? activeLevel : inactiveLevel);
+#else
     digitalWrite(pin, enabled ? HIGH : LOW);
+#endif
 }
 
 void startRelayPulse(RelayPulse& relay) {

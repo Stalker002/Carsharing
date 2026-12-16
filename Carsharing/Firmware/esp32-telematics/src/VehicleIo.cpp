@@ -4,48 +4,45 @@
 namespace Telematics {
 
 void VehicleIo::begin() {
-    lockRelay_.pin = LOCK_RELAY_PIN;
-    lockRelay_.active = false;
-    lockRelay_.stopAt = 0;
-    unlockRelay_.pin = UNLOCK_RELAY_PIN;
-    unlockRelay_.active = false;
-    unlockRelay_.stopAt = 0;
+    configureRelay(lockRelay_, LOCK_RELAY_PIN);
+    if (UNLOCK_RELAY_PIN == LOCK_RELAY_PIN) {
+        unlockRelay_.pin = UNLOCK_RELAY_PIN;
+        unlockRelay_.active = false;
+        unlockRelay_.stopAt = 0;
+    } else {
+        configureRelay(unlockRelay_, UNLOCK_RELAY_PIN);
+    }
+    configureRelay(hazardRelay_, HAZARD_RELAY_PIN);
 
-    if (LOCK_RELAY_PIN >= 0) {
-        pinMode(LOCK_RELAY_PIN, OUTPUT);
-    }
-    if (UNLOCK_RELAY_PIN >= 0 && UNLOCK_RELAY_PIN != LOCK_RELAY_PIN) {
-        pinMode(UNLOCK_RELAY_PIN, OUTPUT);
-    }
+    // Engine relay is latched (not pulsed), so configure its pin directly.
     if (ENGINE_RELAY_PIN >= 0) {
+        setRelay(ENGINE_RELAY_PIN, false);
         pinMode(ENGINE_RELAY_PIN, OUTPUT);
+        setRelay(ENGINE_RELAY_PIN, false);
     }
-    if (HAZARD_RELAY_PIN >= 0) {
-        pinMode(HAZARD_RELAY_PIN, OUTPUT);
-    }
+
     pinMode(STATUS_LED_PIN, OUTPUT);
     pinMode(BATTERY_ADC_PIN, INPUT);
     analogSetPinAttenuation(BATTERY_ADC_PIN, ADC_11db);
 
-    setRelay(LOCK_RELAY_PIN, false);
-    setRelay(UNLOCK_RELAY_PIN, false);
-    setRelay(ENGINE_RELAY_PIN, false);
-    setRelay(HAZARD_RELAY_PIN, false);
     digitalWrite(STATUS_LED_PIN, LOW);
 }
 
 void VehicleIo::update() {
     updatePulse(lockRelay_);
     updatePulse(unlockRelay_);
+    updatePulse(hazardRelay_);
 }
 
 void VehicleIo::lockDoors(VehicleState& state) {
-    startPulse(lockRelay_, unlockRelay_);
+    startPulse(lockRelay_, RELAY_PULSE_MS, &unlockRelay_);
+    pulseHazard();
     state.doorsLocked = true;
 }
 
 void VehicleIo::unlockDoors(VehicleState& state) {
-    startPulse(unlockRelay_, lockRelay_);
+    startPulse(unlockRelay_, RELAY_PULSE_MS, &lockRelay_);
+    pulseHazard();
     state.doorsLocked = false;
 }
 
@@ -59,20 +56,50 @@ void VehicleIo::disableEngine(VehicleState& state) {
     state.engineEnabled = false;
 }
 
+void VehicleIo::setHazard(bool enabled) {
+    hazardRelay_.active = false;
+    setRelay(HAZARD_RELAY_PIN, enabled);
+}
+
+void VehicleIo::pulseHazard() {
+    startPulse(hazardRelay_, HAZARD_PULSE_MS);
+}
+
+void VehicleIo::configureRelay(RelayPulse& relay, int8_t pin) {
+    relay.pin = pin;
+    relay.active = false;
+    relay.stopAt = 0;
+    if (pin < 0) {
+        return;
+    }
+    // Pre-load the inactive logic level before enabling OUTPUT to avoid a boot glitch on active-LOW opto-relays.
+    setRelay(pin, false);
+    pinMode(pin, OUTPUT);
+    setRelay(pin, false);
+}
+
 void VehicleIo::setRelay(int8_t pin, bool enabled) {
     if (pin < 0) {
         return;
     }
-    digitalWrite(pin, enabled ? HIGH : LOW);
+    const uint8_t activeLevel = RELAY_ACTIVE_LOW ? LOW : HIGH;
+    const uint8_t inactiveLevel = RELAY_ACTIVE_LOW ? HIGH : LOW;
+    digitalWrite(pin, enabled ? activeLevel : inactiveLevel);
 }
 
-void VehicleIo::startPulse(RelayPulse& relay, RelayPulse& opposite) {
-    setRelay(opposite.pin, false);
-    opposite.active = false;
+void VehicleIo::startPulse(RelayPulse& relay, unsigned long durationMs, RelayPulse* opposite) {
+    if (opposite != nullptr) {
+        setRelay(opposite->pin, false);
+        opposite->active = false;
+    }
+
+    if (relay.pin < 0) {
+        return;
+    }
 
     setRelay(relay.pin, true);
     relay.active = true;
-    relay.stopAt = millis() + RELAY_PULSE_MS;
+    relay.stopAt = millis() + durationMs;
 }
 
 void VehicleIo::updatePulse(RelayPulse& relay) {

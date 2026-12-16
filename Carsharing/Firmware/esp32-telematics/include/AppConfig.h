@@ -1,9 +1,15 @@
 #pragma once
 
-#if __has_include("config.h")
+#if defined(WOKWI_SIM) && WOKWI_SIM
+#include "config.wokwi.h"
+#elif __has_include("config.h")
 #include "config.h"
 #else
 #include "config.example.h"
+#endif
+
+#ifndef WOKWI_SIM
+#define WOKWI_SIM 0
 #endif
 
 #ifndef DEVICE_ID
@@ -106,6 +112,14 @@
 #define RELAY_PULSE_MS 700UL
 #endif
 
+#ifndef HAZARD_PULSE_MS
+#define HAZARD_PULSE_MS 700UL
+#endif
+
+#ifndef RELAY_ACTIVE_LOW
+#define RELAY_ACTIVE_LOW 1
+#endif
+
 #ifndef COMMAND_DEDUP_CACHE_SIZE
 #define COMMAND_DEDUP_CACHE_SIZE 8
 #endif
@@ -123,11 +137,11 @@
 #endif
 
 #ifndef GPS_RX_PIN
-#define GPS_RX_PIN 17
+#define GPS_RX_PIN 16
 #endif
 
 #ifndef GPS_TX_PIN
-#define GPS_TX_PIN 16
+#define GPS_TX_PIN 17
 #endif
 
 #ifndef GPS_BAUD_RATE
@@ -175,19 +189,19 @@
 #endif
 
 #ifndef CAN_TX_PIN
-#define CAN_TX_PIN 4
+#define CAN_TX_PIN 5
 #endif
 
 #ifndef CAN_RX_PIN
-#define CAN_RX_PIN 5
+#define CAN_RX_PIN 4
 #endif
 
 #ifndef SIM800_RX_PIN
-#define SIM800_RX_PIN 27
+#define SIM800_RX_PIN 26
 #endif
 
 #ifndef SIM800_TX_PIN
-#define SIM800_TX_PIN 26
+#define SIM800_TX_PIN 27
 #endif
 
 #ifndef SIM800_BAUD_RATE

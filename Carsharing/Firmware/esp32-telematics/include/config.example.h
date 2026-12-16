@@ -35,8 +35,8 @@
 #define MAX_TELEMETRY_INTERVAL_MS 300000UL
 #define COMMAND_DEDUP_CACHE_SIZE 8
 
-#define GPS_RX_PIN 17
-#define GPS_TX_PIN 16
+#define GPS_RX_PIN 16
+#define GPS_TX_PIN 17
 #define GPS_BAUD_RATE 9600
 #define ENABLE_GPS 1
 
@@ -46,6 +46,8 @@
 #define HAZARD_RELAY_PIN 19
 #define STATUS_LED_PIN 2
 #define RELAY_PULSE_MS 700UL
+#define HAZARD_PULSE_MS 700UL
+#define RELAY_ACTIVE_LOW 1
 
 #define BATTERY_ADC_PIN 34
 #define BATTERY_ADC_MULTIPLIER 11.0f
@@ -54,8 +56,8 @@
 
 // Enable when SN65HVD230 is wired and CAN frames are available.
 #define ENABLE_CAN 1
-#define CAN_TX_PIN 4
-#define CAN_RX_PIN 5
+#define CAN_TX_PIN 5
+#define CAN_RX_PIN 4
 #define CAN_SPEED_KBPS 500
 #define CAN_SELF_TEST_ENABLED 0
 #define CAN_SELF_TEST_INTERVAL_MS 2000UL
@@ -66,8 +68,8 @@
 #define CAN_OBD_RESPONSE_ID_MIN 0x7E8
 #define CAN_OBD_RESPONSE_ID_MAX 0x7EF
 
-#define SIM800_RX_PIN 27
-#define SIM800_TX_PIN 26
+#define SIM800_RX_PIN 26
+#define SIM800_TX_PIN 27
 #define SIM800_BAUD_RATE 9600
 #define SIM800_APN "internet.life.com.by"
 #define SIM800_GPRS_USER ""

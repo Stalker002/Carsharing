@@ -13,6 +13,8 @@ public:
     void unlockDoors(VehicleState& state);
     void enableEngine(VehicleState& state);
     void disableEngine(VehicleState& state);
+    void setHazard(bool enabled);
+    void pulseHazard();
 
 private:
     struct RelayPulse {
@@ -23,9 +25,11 @@ private:
 
     RelayPulse lockRelay_;
     RelayPulse unlockRelay_;
+    RelayPulse hazardRelay_;
 
+    void configureRelay(RelayPulse& relay, int8_t pin);
     void setRelay(int8_t pin, bool enabled);
-    void startPulse(RelayPulse& relay, RelayPulse& opposite);
+    void startPulse(RelayPulse& relay, unsigned long durationMs, RelayPulse* opposite = nullptr);
     void updatePulse(RelayPulse& relay);
 };
 

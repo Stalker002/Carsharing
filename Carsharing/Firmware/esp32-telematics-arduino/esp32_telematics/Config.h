@@ -24,8 +24,8 @@
 #define DIAGNOSTICS_INTERVAL_MS 60000UL
 #define NETWORK_RETRY_INTERVAL_MS 5000UL
 
-#define GPS_RX_PIN 17
-#define GPS_TX_PIN 16
+#define GPS_RX_PIN 16
+#define GPS_TX_PIN 17
 #define GPS_BAUD_RATE 9600
 
 #define LOCK_RELAY_PIN 18
@@ -41,14 +41,15 @@
 
 // Enable when SN65HVD230 is connected to ESP32 TWAI/CAN pins.
 #define ENABLE_CAN 1
-#define CAN_TX_PIN 4
-#define CAN_RX_PIN 5
+#define CAN_TX_PIN 5
+#define CAN_RX_PIN 4
 
-#define SIM800_RX_PIN 27
-#define SIM800_TX_PIN 26
+#define SIM800_RX_PIN 26
+#define SIM800_TX_PIN 27
 
-// Relay outputs are pulsed for lock/unlock commands.
+// Relay outputs are pulsed for lock/unlock commands (optocoupled module is active LOW).
 #define RELAY_PULSE_MS 700UL
+#define RELAY_ACTIVE_LOW 1
 
 // MQTT payload size. Increase if you add many fields.
 #define MQTT_BUFFER_SIZE 1536
