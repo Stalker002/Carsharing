@@ -10,6 +10,9 @@ class GpsService {
 public:
     void begin();
     void update();
+#if WOKWI_SIM
+    void feedChar(char c);
+#endif
     GpsSnapshot snapshot();
     bool enabled() const;
     uint32_t charsProcessed();

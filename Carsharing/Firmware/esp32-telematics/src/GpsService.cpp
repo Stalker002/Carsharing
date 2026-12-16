@@ -17,6 +17,16 @@ void GpsService::update() {
 #endif
 }
 
+#if WOKWI_SIM
+void GpsService::feedChar(char c) {
+#if ENABLE_GPS
+    gps_.encode(c);
+#else
+    (void)c;
+#endif
+}
+#endif
+
 GpsSnapshot GpsService::snapshot() {
     GpsSnapshot result;
     result.enabled = enabled();

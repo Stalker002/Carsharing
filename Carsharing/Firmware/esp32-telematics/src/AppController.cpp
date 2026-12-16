@@ -32,6 +32,9 @@ void AppController::setup() {
 
     setStatus(DeviceStatus::Booting);
     vehicleIo_.begin();
+#if WOKWI_SIM
+    wokwi_.begin(vehicle_);
+#endif
     loadPersistentState();
     buildTopics();
     gps_.begin();
@@ -52,6 +55,9 @@ void AppController::loop() {
     gps_.update();
     can_.update(vehicle_);
     vehicleIo_.update();
+#if WOKWI_SIM
+    wokwi_.update(*this, gps_, vehicleIo_, vehicle_);
+#endif
     maintainNetwork();
 
     const unsigned long now = millis();
@@ -982,5 +988,52 @@ String AppController::networkTransportName() const {
 void AppController::setStatus(DeviceStatus status) {
     status_ = status;
 }
+
+#if WOKWI_SIM
+void AppController::printWokwiStatus() {
+    const GpsSnapshot gps = gps_.snapshot();
+    Serial.println("--- WOKWI TELEMATICS STATUS ---");
+    Serial.printf("Status=%s Transport=%s WiFi=%s IP=%s RSSI=%d\n",
+        toString(status_),
+        UseHttpTransport ? "HTTP" : "MQTT",
+        WiFi.status() == WL_CONNECTED ? "CONNECTED" : "DISCONNECTED",
+        WiFi.status() == WL_CONNECTED ? WiFi.localIP().toString().c_str() : "0.0.0.0",
+        wifiRssi());
+    Serial.printf("Vehicle: doorsLocked=%s engineEnabled=%s ignitionOn=%s canSpeed=%.1f fuel=%.1f%%\n",
+        vehicle_.doorsLocked ? "true" : "false",
+        vehicle_.engineEnabled ? "true" : "false",
+        vehicle_.ignitionOn ? "true" : "false",
+        isnan(vehicle_.canSpeedKmh) ? -1.0f : vehicle_.canSpeedKmh,
+        isnan(vehicle_.fuelPercent) ? -1.0f : vehicle_.fuelPercent);
+    Serial.printf("Device: battery=%.2fV interval=%lums uptime=%lus freeHeap=%u\n",
+        readBatteryVoltage(),
+        telemetryIntervalMs_,
+        millis() / 1000UL,
+        ESP.getFreeHeap());
+    Serial.printf("GPS: fix=%s stale=%s lat=%.6f lon=%.6f speed=%.1f alt=%.1f sats=%u chars=%u badCsum=%u\n",
+        gps.fix ? "true" : "false",
+        gps.stale ? "true" : "false",
+        gps.latitude,
+        gps.longitude,
+        gps.speedKmh,
+        gps.altitudeMeters,
+        gps.satellites,
+        gps_.charsProcessed(),
+        gps_.failedChecksum());
+}
+
+void AppController::triggerWokwiTelemetry() {
+    printWokwiStatus();
+    if (UseHttpTransport && httpTransportConnected()) {
+        sendHttpTelemetry("WokwiManual");
+        sendHttpHeartbeat();
+    } else if (!UseHttpTransport && mqtt_.connected()) {
+        publishTelemetry("WokwiManual");
+        publishHeartbeat();
+    } else {
+        Serial.println("[WOKWI] Network/transport not connected yet; printed local snapshot only.");
+    }
+}
+#endif
 
 }

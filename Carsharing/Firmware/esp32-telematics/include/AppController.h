@@ -19,6 +19,7 @@
 #include "DeviceState.h"
 #include "GpsService.h"
 #include "VehicleIo.h"
+#include "WokwiHarness.h"
 
 namespace Telematics {
 
@@ -27,8 +28,15 @@ public:
     void setup();
     void loop();
     void onMqttMessage(char* topic, byte* payload, unsigned int length);
+#if WOKWI_SIM
+    void printWokwiStatus();
+    void triggerWokwiTelemetry();
+#endif
 
 private:
+#if WOKWI_SIM
+    WokwiHarness wokwi_;
+#endif
 #if MQTT_USE_TLS
     WiFiClientSecure networkClient_;
 #else
