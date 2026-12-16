@@ -75,5 +75,7 @@
 #define SIM800_GPRS_USER ""
 #define SIM800_GPRS_PASSWORD ""
 
-// Reserved for a later production pass.
-#define ENABLE_OFFLINE_BUFFER 0
+// Offline LittleFS buffer when Wi-Fi/SIM800L/API is temporarily unavailable.
+#define ENABLE_OFFLINE_BUFFER 1
+#define OFFLINE_BUFFER_MAX_ITEMS 100
+#define OFFLINE_FLUSH_INTERVAL_MS 2000UL

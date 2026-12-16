@@ -39,6 +39,7 @@ void AppController::setup() {
     buildTopics();
     gps_.begin();
     can_.begin();
+    offlineBuffer_.begin();
 
     if (!UseHttpTransport) {
         mqtt_.setServer(MQTT_HOST, MQTT_PORT);
@@ -61,12 +62,17 @@ void AppController::loop() {
     maintainNetwork();
 
     const unsigned long now = millis();
-    if (UseHttpTransport && httpTransportConnected() && now - lastTelemetryAt_ >= telemetryIntervalMs_) {
+    if (UseHttpTransport && now - lastTelemetryAt_ >= telemetryIntervalMs_) {
         lastTelemetryAt_ = now;
         sendHttpTelemetry();
     } else if (!UseHttpTransport && mqtt_.connected() && now - lastTelemetryAt_ >= telemetryIntervalMs_) {
         lastTelemetryAt_ = now;
         publishTelemetry();
+    }
+
+    if (UseHttpTransport && httpTransportConnected() && !offlineBuffer_.isEmpty() && now - lastOfflineFlushAt_ >= OFFLINE_FLUSH_INTERVAL_MS) {
+        lastOfflineFlushAt_ = now;
+        flushOfflineTelemetry();
     }
 
     if (UseHttpTransport && httpTransportConnected() && now - lastHeartbeatAt_ >= HEARTBEAT_INTERVAL_MS) {
@@ -312,12 +318,15 @@ bool AppController::publishJson(const String& topic, JsonDocument& doc, bool ret
 }
 
 bool AppController::postHttpJson(const String& path, JsonDocument& doc, String* response) {
+    String payload;
+    serializeJson(doc, payload);
+    return postHttpRawJson(path, payload, response);
+}
+
+bool AppController::postHttpRawJson(const String& path, const String& payload, String* response) {
     if (!httpTransportConnected()) {
         return false;
     }
-
-    String payload;
-    serializeJson(doc, payload);
 
 #if ENABLE_SIM800_TRANSPORT
     if (UseSim800Transport) {
@@ -462,7 +471,7 @@ bool AppController::parseHttpBaseUrl(String& host, uint16_t& port, String& pathP
 }
 #endif
 
-bool AppController::sendHttpTelemetry(const char* source) {
+bool AppController::buildHttpTelemetryPayload(const char* source, String& payload) {
     StaticJsonDocument<768> doc;
     if (timeSynchronized()) {
         doc["deviceTimestampUtc"] = nowIsoUtc();
@@ -509,7 +518,45 @@ bool AppController::sendHttpTelemetry(const char* source) {
     doc["ignitionOn"] = vehicle_.ignitionOn;
     doc["source"] = source;
 
-    return postHttpJson("/api/telematics/ingest/http", doc);
+    payload = "";
+    return serializeJson(doc, payload) > 0;
+}
+
+bool AppController::sendHttpTelemetry(const char* source) {
+    String payload;
+    if (!buildHttpTelemetryPayload(source, payload)) {
+        return false;
+    }
+
+    const bool hasPendingBacklog = ENABLE_OFFLINE_BUFFER && !offlineBuffer_.isEmpty();
+    if (!hasPendingBacklog && postHttpRawJson("/api/telematics/ingest/http", payload)) {
+        return true;
+    }
+
+    if (ENABLE_OFFLINE_BUFFER && offlineBuffer_.isReady()) {
+        offlineBuffer_.enqueue(payload);
+    }
+
+    return false;
+}
+
+void AppController::flushOfflineTelemetry() {
+#if ENABLE_OFFLINE_BUFFER
+    if (!offlineBuffer_.isReady() || offlineBuffer_.isEmpty() || !httpTransportConnected()) {
+        return;
+    }
+
+    String payload;
+    if (!offlineBuffer_.peekOldest(payload)) {
+        return;
+    }
+
+    if (postHttpRawJson("/api/telematics/ingest/http", payload)) {
+        offlineBuffer_.popOldest();
+        Serial.printf("OfflineBuffer flushed packet (remaining=%u)\n",
+            static_cast<unsigned>(offlineBuffer_.size()));
+    }
+#endif
 }
 
 bool AppController::sendHttpHeartbeat() {
@@ -1005,9 +1052,10 @@ void AppController::printWokwiStatus() {
         vehicle_.ignitionOn ? "true" : "false",
         isnan(vehicle_.canSpeedKmh) ? -1.0f : vehicle_.canSpeedKmh,
         isnan(vehicle_.fuelPercent) ? -1.0f : vehicle_.fuelPercent);
-    Serial.printf("Device: battery=%.2fV interval=%lums uptime=%lus freeHeap=%u\n",
+    Serial.printf("Device: battery=%.2fV interval=%lums offlineQueued=%u uptime=%lus freeHeap=%u\n",
         readBatteryVoltage(),
         telemetryIntervalMs_,
+        static_cast<unsigned>(offlineBuffer_.size()),
         millis() / 1000UL,
         ESP.getFreeHeap());
     Serial.printf("GPS: fix=%s stale=%s lat=%.6f lon=%.6f speed=%.1f alt=%.1f sats=%u chars=%u badCsum=%u\n",
@@ -1033,6 +1081,24 @@ void AppController::triggerWokwiTelemetry() {
     } else {
         Serial.println("[WOKWI] Network/transport not connected yet; printed local snapshot only.");
     }
+}
+
+void AppController::enqueueWokwiOfflineTest() {
+    String payload;
+    if (buildHttpTelemetryPayload("WokwiOfflineTest", payload) && offlineBuffer_.enqueue(payload)) {
+        Serial.printf("[WOKWI] Offline packet queued (total=%u)\n", static_cast<unsigned>(offlineBuffer_.size()));
+    } else {
+        Serial.println("[WOKWI] Failed to enqueue offline packet.");
+    }
+}
+
+void AppController::flushWokwiOffline() {
+    flushOfflineTelemetry();
+    Serial.printf("[WOKWI] Offline queue remaining=%u\n", static_cast<unsigned>(offlineBuffer_.size()));
+}
+
+void AppController::clearWokwiOffline() {
+    offlineBuffer_.clear();
 }
 #endif
 

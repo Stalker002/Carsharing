@@ -18,6 +18,7 @@
 #include "CanService.h"
 #include "DeviceState.h"
 #include "GpsService.h"
+#include "OfflineBuffer.h"
 #include "VehicleIo.h"
 #include "WokwiHarness.h"
 
@@ -31,6 +32,10 @@ public:
 #if WOKWI_SIM
     void printWokwiStatus();
     void triggerWokwiTelemetry();
+    size_t offlineQueueCount() const { return offlineBuffer_.size(); }
+    void enqueueWokwiOfflineTest();
+    void flushWokwiOffline();
+    void clearWokwiOffline();
 #endif
 
 private:
@@ -53,6 +58,7 @@ private:
     VehicleIo vehicleIo_;
     GpsService gps_;
     CanService can_;
+    OfflineBuffer offlineBuffer_;
     VehicleState vehicle_;
     DeviceStatus status_ = DeviceStatus::Booting;
 
@@ -69,6 +75,7 @@ private:
     unsigned long lastHeartbeatAt_ = 0;
     unsigned long lastDiagnosticsAt_ = 0;
     unsigned long lastCommandPollAt_ = 0;
+    unsigned long lastOfflineFlushAt_ = 0;
     unsigned long lastNetworkRetryAt_ = 0;
     unsigned long lastWiFiStatusLogAt_ = 0;
     unsigned long reconnectDelayMs_ = NETWORK_RETRY_INTERVAL_MS;
@@ -100,6 +107,9 @@ private:
     void publishCommandResult(const CommandEnvelope& command, const char* status);
     void publishCommandError(const CommandEnvelope& command, const char* code, const char* message);
     bool postHttpJson(const String& path, JsonDocument& doc, String* response = nullptr);
+    bool postHttpRawJson(const String& path, const String& payload, String* response = nullptr);
+    bool buildHttpTelemetryPayload(const char* source, String& payload);
+    void flushOfflineTelemetry();
     String apiBaseUrl() const;
 #if ENABLE_SIM800_TRANSPORT
     bool sendGsmHttpRequest(const char* method, const String& path, const String& body, String* response = nullptr);

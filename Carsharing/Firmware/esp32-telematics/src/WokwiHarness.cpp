@@ -156,6 +156,14 @@ void WokwiHarness::handleCommandLine(const String& line, AppController& app, Gps
         Serial.println("[WOKWI] Custom NMEA sentence fed to TinyGPSPlus");
     } else if (line == "send") {
         app.triggerWokwiTelemetry();
+    } else if (line == "offline") {
+        Serial.printf("[WOKWI] Offline queue size=%u\n", static_cast<unsigned>(app.offlineQueueCount()));
+    } else if (line == "offline test") {
+        app.enqueueWokwiOfflineTest();
+    } else if (line == "offline flush") {
+        app.flushWokwiOffline();
+    } else if (line == "offline clear") {
+        app.clearWokwiOffline();
     } else if (line == "reboot") {
         Serial.println("[WOKWI] Rebooting ESP32...");
         delay(100);
@@ -213,7 +221,7 @@ void WokwiHarness::sendNmeaSentence(GpsService& gps, const char* body) {
 }
 
 void WokwiHarness::printHelp() {
-    Serial.println("Commands: help | status | open | close | engine on | engine off | hazard on | hazard off | gps on | gps off | can <spd> <fuel> <ign> | send | reboot");
+    Serial.println("Commands: help | status | open | close | engine on | engine off | hazard on | hazard off | gps on | gps off | can <spd> <fuel> <ign> | send | offline [test|flush|clear] | reboot");
 }
 
 }

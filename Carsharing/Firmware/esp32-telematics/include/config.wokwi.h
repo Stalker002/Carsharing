@@ -81,7 +81,9 @@
 #define SIM800_GPRS_USER ""
 #define SIM800_GPRS_PASSWORD ""
 
-#define ENABLE_OFFLINE_BUFFER 0
+#define ENABLE_OFFLINE_BUFFER 1
+#define OFFLINE_BUFFER_MAX_ITEMS 50
+#define OFFLINE_FLUSH_INTERVAL_MS 2000UL
 
 // Wokwi interactive test bench controls (compiled only when WOKWI_SIM == 1)
 #define WOKWI_GPS_SW_PIN 25
