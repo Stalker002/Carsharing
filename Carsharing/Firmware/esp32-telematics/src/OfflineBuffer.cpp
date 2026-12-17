@@ -2,6 +2,7 @@
 
 #if ENABLE_OFFLINE_BUFFER
 #include <LittleFS.h>
+#include <esp_partition.h>
 #include <algorithm>
 #include <cstdio>
 #endif
@@ -27,7 +28,7 @@ bool OfflineBuffer::begin() {
     nextId_ = 1;
     useRamFallback_ = false;
 
-    if (!LittleFS.begin(true)) {
+    if (esp_partition_find_first(ESP_PARTITION_TYPE_DATA, ESP_PARTITION_SUBTYPE_DATA_SPIFFS, nullptr) == nullptr || !LittleFS.begin(true)) {
         useRamFallback_ = true;
         ready_ = true;
         Serial.printf("OfflineBuffer: LittleFS unavailable, using RAM fallback (max=%u)\n",
