@@ -80,7 +80,7 @@
     [ "sw_gps:1", "gnd_gps:GND", "black", [ "v15", "*" ] ],
     [ "esp:25", "sw_gps:2", "cyan", [ "h-95", "*", "v20" ] ],
 
-    [ "esp:23", "relay_engine:IN", "purple", [ "h55", "*", "h-25" ] ],
+    [ "esp:23", "relay_engine:IN", "purple", [ "h110", "*", "h-25" ] ],
     [ "vcc_eng:VCC", "relay_engine:VCC", "red", [ "v10", "*" ] ],
     [ "gnd_eng:GND", "relay_engine:GND", "black", [ "h10", "*" ] ],
     [ "vcc_eng_com:VCC", "relay_engine:COM", "red", [ "h-10", "*" ] ],
@@ -88,7 +88,7 @@
     [ "r_engine:2", "led_engine:A", "purple", [ "h0" ] ],
     [ "led_engine:C", "gnd_led_eng:GND", "black", [ "v10", "*" ] ],
 
-    [ "esp:19", "relay_hazard:IN", "gold", [ "h70", "*", "h-25" ] ],
+    [ "esp:19", "relay_hazard:IN", "gold", [ "h120", "*", "h-25" ] ],
     [ "vcc_haz:VCC", "relay_hazard:VCC", "red", [ "v10", "*" ] ],
     [ "gnd_haz:GND", "relay_hazard:GND", "black", [ "h10", "*" ] ],
     [ "vcc_haz_com:VCC", "relay_hazard:COM", "red", [ "h-10", "*" ] ],
@@ -96,7 +96,7 @@
     [ "r_hazard:2", "led_hazard:A", "gold", [ "h0" ] ],
     [ "led_hazard:C", "gnd_led_haz:GND", "black", [ "v10", "*" ] ],
 
-    [ "esp:18", "relay_lock:IN", "blue", [ "h85", "*", "h-25" ] ],
+    [ "esp:18", "relay_lock:IN", "blue", [ "h130", "*", "h-25" ] ],
     [ "vcc_lock:VCC", "relay_lock:VCC", "red", [ "v10", "*" ] ],
     [ "gnd_lock:GND", "relay_lock:GND", "black", [ "h10", "*" ] ],
     [ "vcc_lock_com:VCC", "relay_lock:COM", "red", [ "h-10", "*" ] ],
@@ -104,7 +104,7 @@
     [ "r_lock:2", "led_lock:A", "blue", [ "h0" ] ],
     [ "led_lock:C", "gnd_led_lock:GND", "black", [ "v10", "*" ] ],
 
-    [ "esp:2", "r_status:1", "green", [ "h100", "*", "h-20" ] ],
+    [ "esp:2", "r_status:1", "green", [ "h140", "*", "h-20" ] ],
     [ "r_status:2", "led_status:A", "green", [ "h0" ] ],
     [ "led_status:C", "gnd_led_status:GND", "black", [ "v10", "*" ] ],
 
@@ -112,10 +112,10 @@
     [ "esp:17", "logic1:D1", "cyan", [ "h25", "*", "h-25" ] ],
     [ "esp:4", "logic1:D2", "orange", [ "h35", "*", "h-35" ] ],
     [ "esp:5", "logic1:D3", "orange", [ "h45", "*", "h-45" ] ],
-    [ "relay_lock:IN", "logic1:D4", "blue", [ "v16", "h-85", "*", "h-30" ] ],
-    [ "relay_hazard:IN", "logic1:D5", "gold", [ "v16", "h-95", "*", "h-40" ] ],
-    [ "relay_engine:IN", "logic1:D6", "purple", [ "v16", "h-105", "*", "h-50" ] ],
-    [ "r_status:1", "logic1:D7", "green", [ "v16", "h-115", "*", "h-60" ] ],
+    [ "esp:18", "logic1:D4", "blue", [ "h55", "*", "h-85" ] ],
+    [ "esp:19", "logic1:D5", "gold", [ "h65", "*", "h-75" ] ],
+    [ "esp:23", "logic1:D6", "purple", [ "h75", "*", "h-65" ] ],
+    [ "esp:2", "logic1:D7", "green", [ "h85", "*", "h-55" ] ],
     [ "logic1:GND", "gnd_logic:GND", "black", [ "h-15", "*" ] ]
   ],
   "serialMonitor": {
