@@ -17,27 +17,35 @@ String OfflineBuffer::packetPath(uint32_t id) {
 bool OfflineBuffer::begin() {
 #if !ENABLE_OFFLINE_BUFFER
     ready_ = false;
+    useRamFallback_ = false;
     ids_.clear();
+    ramQueue_.clear();
     return false;
 #else
+    ids_.clear();
+    ramQueue_.clear();
+    nextId_ = 1;
+    useRamFallback_ = false;
+
     if (!LittleFS.begin(true)) {
-        Serial.println("OfflineBuffer: LittleFS mount failed");
-        ready_ = false;
-        return false;
+        useRamFallback_ = true;
+        ready_ = true;
+        Serial.printf("OfflineBuffer: LittleFS unavailable, using RAM fallback (max=%u)\n",
+            static_cast<unsigned>(OFFLINE_BUFFER_MAX_ITEMS));
+        return true;
     }
 
     if (!LittleFS.exists("/telq")) {
         LittleFS.mkdir("/telq");
     }
 
-    ids_.clear();
-    nextId_ = 1;
-
     File dir = LittleFS.open("/telq");
     if (!dir || !dir.isDirectory()) {
-        Serial.println("OfflineBuffer: /telq directory unavailable");
-        ready_ = false;
-        return false;
+        useRamFallback_ = true;
+        ready_ = true;
+        Serial.printf("OfflineBuffer: /telq unavailable, using RAM fallback (max=%u)\n",
+            static_cast<unsigned>(OFFLINE_BUFFER_MAX_ITEMS));
+        return true;
     }
 
     while (File entry = dir.openNextFile()) {
@@ -60,7 +68,7 @@ bool OfflineBuffer::begin() {
     }
 
     ready_ = true;
-    Serial.printf("OfflineBuffer ready (queued=%u max=%u)\n",
+    Serial.printf("OfflineBuffer ready on LittleFS (queued=%u max=%u)\n",
         static_cast<unsigned>(ids_.size()),
         static_cast<unsigned>(OFFLINE_BUFFER_MAX_ITEMS));
     return true;
@@ -74,6 +82,16 @@ bool OfflineBuffer::enqueue(const String& payload) {
 #else
     if (!ready_ || payload.length() == 0) {
         return false;
+    }
+
+    if (useRamFallback_) {
+        while (ramQueue_.size() >= OFFLINE_BUFFER_MAX_ITEMS) {
+            ramQueue_.pop_front();
+        }
+        ramQueue_.push_back(payload);
+        Serial.printf("OfflineBuffer(RAM) queued packet (count=%u)\n",
+            static_cast<unsigned>(ramQueue_.size()));
+        return true;
     }
 
     while (ids_.size() >= OFFLINE_BUFFER_MAX_ITEMS) {
@@ -117,6 +135,14 @@ bool OfflineBuffer::peekOldest(String& payload) {
         return false;
     }
 
+    if (useRamFallback_) {
+        if (ramQueue_.empty()) {
+            return false;
+        }
+        payload = ramQueue_.front();
+        return true;
+    }
+
     while (!ids_.empty()) {
         const String path = packetPath(ids_.front());
         File file = LittleFS.open(path, FILE_READ);
@@ -145,7 +171,19 @@ bool OfflineBuffer::popOldest() {
 #if !ENABLE_OFFLINE_BUFFER
     return false;
 #else
-    if (!ready_ || ids_.empty()) {
+    if (!ready_) {
+        return false;
+    }
+
+    if (useRamFallback_) {
+        if (ramQueue_.empty()) {
+            return false;
+        }
+        ramQueue_.pop_front();
+        return true;
+    }
+
+    if (ids_.empty()) {
         return false;
     }
 
@@ -159,6 +197,12 @@ bool OfflineBuffer::popOldest() {
 void OfflineBuffer::clear() {
 #if ENABLE_OFFLINE_BUFFER
     if (!ready_) {
+        return;
+    }
+
+    if (useRamFallback_) {
+        ramQueue_.clear();
+        Serial.println("OfflineBuffer(RAM) cleared");
         return;
     }
 
