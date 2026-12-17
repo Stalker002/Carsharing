@@ -3,185 +3,120 @@
   "author": "Carsharing Telematics",
   "editor": "wokwi",
   "parts": [
-    {
-      "type": "board-esp32-devkit-c-v4",
-      "id": "esp",
-      "top": 0,
-      "left": 0,
-      "attrs": {}
-    },
-    {
-      "type": "wokwi-potentiometer",
-      "id": "pot_battery",
-      "top": -90,
-      "left": -280,
-      "attrs": {}
-    },
-    {
-      "type": "wokwi-pushbutton",
-      "id": "btn_lock",
-      "top": 25,
-      "left": -285,
-      "attrs": { "color": "blue", "label": "LOCK/UNLOCK" }
-    },
-    {
-      "type": "wokwi-slide-switch",
-      "id": "sw_ignition",
-      "top": 105,
-      "left": -275,
-      "attrs": { "bounce": "0" }
-    },
-    {
-      "type": "wokwi-slide-switch",
-      "id": "sw_gps",
-      "top": 185,
-      "left": -275,
-      "attrs": { "bounce": "0", "value": "1" }
-    },
-    {
-      "type": "wokwi-relay-module",
-      "id": "relay_engine",
-      "top": -60,
-      "left": 300,
-      "attrs": { "transistor": "pnp" }
-    },
-    {
-      "type": "wokwi-resistor",
-      "id": "r_engine",
-      "top": -45,
-      "left": 475,
-      "attrs": { "value": "220" }
-    },
-    {
-      "type": "wokwi-led",
-      "id": "led_engine",
-      "top": -70,
-      "left": 560,
-      "attrs": { "color": "red", "label": "ENGINE (GPIO23)" }
-    },
-    {
-      "type": "wokwi-relay-module",
-      "id": "relay_hazard",
-      "top": 55,
-      "left": 300,
-      "attrs": { "transistor": "pnp" }
-    },
-    {
-      "type": "wokwi-resistor",
-      "id": "r_hazard",
-      "top": 70,
-      "left": 475,
-      "attrs": { "value": "220" }
-    },
-    {
-      "type": "wokwi-led",
-      "id": "led_hazard",
-      "top": 45,
-      "left": 560,
-      "attrs": { "color": "yellow", "label": "HAZARD (GPIO19)" }
-    },
-    {
-      "type": "wokwi-relay-module",
-      "id": "relay_lock",
-      "top": 170,
-      "left": 300,
-      "attrs": { "transistor": "pnp" }
-    },
-    {
-      "type": "wokwi-resistor",
-      "id": "r_lock",
-      "top": 185,
-      "left": 475,
-      "attrs": { "value": "220" }
-    },
-    {
-      "type": "wokwi-led",
-      "id": "led_lock",
-      "top": 160,
-      "left": 560,
-      "attrs": { "color": "blue", "label": "LOCK PULSE (GPIO18)" }
-    },
-    {
-      "type": "wokwi-resistor",
-      "id": "r_status",
-      "top": 290,
-      "left": 475,
-      "attrs": { "value": "220" }
-    },
-    {
-      "type": "wokwi-led",
-      "id": "led_status",
-      "top": 265,
-      "left": 560,
-      "attrs": { "color": "green", "label": "ONLINE (GPIO2)" }
-    },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-gnd", "id": "gnd_esp", "top": 150, "left": -55, "attrs": {} },
+
+    { "type": "wokwi-potentiometer", "id": "pot_battery", "top": -90, "left": -270, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc_pot", "top": -130, "left": -245, "attrs": { "voltage": "3.3" } },
+    { "type": "wokwi-gnd", "id": "gnd_pot", "top": -5, "left": -295, "attrs": {} },
+
+    { "type": "wokwi-pushbutton", "id": "btn_lock", "top": 35, "left": -275, "attrs": { "color": "blue", "label": "LOCK/UNLOCK" } },
+    { "type": "wokwi-gnd", "id": "gnd_btn", "top": 95, "left": -315, "attrs": {} },
+
+    { "type": "wokwi-slide-switch", "id": "sw_ignition", "top": 120, "left": -265, "attrs": { "bounce": "0" } },
+    { "type": "wokwi-vcc", "id": "vcc_ign", "top": 165, "left": -210, "attrs": { "voltage": "3.3" } },
+    { "type": "wokwi-gnd", "id": "gnd_ign", "top": 180, "left": -285, "attrs": {} },
+
+    { "type": "wokwi-slide-switch", "id": "sw_gps", "top": 220, "left": -265, "attrs": { "bounce": "0", "value": "1" } },
+    { "type": "wokwi-vcc", "id": "vcc_gps", "top": 265, "left": -210, "attrs": { "voltage": "3.3" } },
+    { "type": "wokwi-gnd", "id": "gnd_gps", "top": 280, "left": -285, "attrs": {} },
+
+    { "type": "wokwi-relay-module", "id": "relay_engine", "top": -65, "left": 280, "attrs": { "transistor": "pnp" } },
+    { "type": "wokwi-vcc", "id": "vcc_eng", "top": -110, "left": 235, "attrs": { "voltage": "5" } },
+    { "type": "wokwi-gnd", "id": "gnd_eng", "top": -25, "left": 235, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc_eng_com", "top": -15, "left": 415, "attrs": { "voltage": "5" } },
+    { "type": "wokwi-resistor", "id": "r_engine", "top": -50, "left": 450, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led_engine", "top": -75, "left": 535, "attrs": { "color": "red", "label": "ENGINE (GPIO23)" } },
+    { "type": "wokwi-gnd", "id": "gnd_led_eng", "top": -10, "left": 575, "attrs": {} },
+
+    { "type": "wokwi-relay-module", "id": "relay_hazard", "top": 55, "left": 280, "attrs": { "transistor": "pnp" } },
+    { "type": "wokwi-vcc", "id": "vcc_haz", "top": 10, "left": 235, "attrs": { "voltage": "5" } },
+    { "type": "wokwi-gnd", "id": "gnd_haz", "top": 95, "left": 235, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc_haz_com", "top": 105, "left": 415, "attrs": { "voltage": "5" } },
+    { "type": "wokwi-resistor", "id": "r_hazard", "top": 70, "left": 450, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led_hazard", "top": 45, "left": 535, "attrs": { "color": "yellow", "label": "HAZARD (GPIO19)" } },
+    { "type": "wokwi-gnd", "id": "gnd_led_haz", "top": 110, "left": 575, "attrs": {} },
+
+    { "type": "wokwi-relay-module", "id": "relay_lock", "top": 175, "left": 280, "attrs": { "transistor": "pnp" } },
+    { "type": "wokwi-vcc", "id": "vcc_lock", "top": 130, "left": 235, "attrs": { "voltage": "5" } },
+    { "type": "wokwi-gnd", "id": "gnd_lock", "top": 215, "left": 235, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc_lock_com", "top": 225, "left": 415, "attrs": { "voltage": "5" } },
+    { "type": "wokwi-resistor", "id": "r_lock", "top": 190, "left": 450, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led_lock", "top": 165, "left": 535, "attrs": { "color": "blue", "label": "LOCK PULSE (GPIO18)" } },
+    { "type": "wokwi-gnd", "id": "gnd_led_lock", "top": 230, "left": 575, "attrs": {} },
+
+    { "type": "wokwi-resistor", "id": "r_status", "top": 295, "left": 450, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led_status", "top": 270, "left": 535, "attrs": { "color": "green", "label": "ONLINE (GPIO2)" } },
+    { "type": "wokwi-gnd", "id": "gnd_led_status", "top": 335, "left": 575, "attrs": {} },
+
     {
       "type": "wokwi-logic-analyzer",
       "id": "logic1",
-      "top": 400,
-      "left": 45,
+      "top": 395,
+      "left": 265,
       "attrs": {
         "channelNames": "GPS_RX(16),GPS_TX(17),CAN_RX(4),CAN_TX(5),LOCK(18),HAZARD(19),ENGINE(23),STATUS(2)"
       }
-    }
+    },
+    { "type": "wokwi-gnd", "id": "gnd_logic", "top": 510, "left": 210, "attrs": {} }
   ],
   "connections": [
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
     [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.2", "gnd_esp:GND", "black", [ "h-15", "*" ] ],
 
-    [ "esp:3V3", "pot_battery:VCC", "red", [ "h-105", "*", "v30" ] ],
-    [ "pot_battery:VCC", "sw_ignition:3", "red", [ "v30", "h-65", "*", "v20" ] ],
-    [ "sw_ignition:3", "sw_gps:3", "red", [ "v20", "h-25", "*", "v20" ] ],
+    [ "vcc_pot:VCC", "pot_battery:VCC", "red", [ "v15", "*" ] ],
+    [ "pot_battery:GND", "gnd_pot:GND", "black", [ "v15", "*" ] ],
+    [ "esp:34", "pot_battery:SIG", "green", [ "h-50", "*", "v20" ] ],
 
-    [ "esp:34", "pot_battery:SIG", "green", [ "h-35", "*", "v20" ] ],
-    [ "esp:32", "btn_lock:1.r", "blue", [ "h-45", "*", "h20" ] ],
-    [ "esp:33", "sw_ignition:2", "orange", [ "h-60", "*", "v20" ] ],
-    [ "esp:25", "sw_gps:2", "cyan", [ "h-80", "*", "v20" ] ],
+    [ "btn_lock:2.l", "gnd_btn:GND", "black", [ "h-15", "*" ] ],
+    [ "esp:32", "btn_lock:1.r", "blue", [ "h0" ] ],
 
-    [ "esp:GND.2", "btn_lock:2.r", "black", [ "h-130", "*", "h20" ] ],
-    [ "esp:GND.2", "sw_gps:1", "black", [ "h-145", "*", "v25" ] ],
-    [ "sw_gps:1", "sw_ignition:1", "black", [ "v25", "h-35", "*", "v25" ] ],
-    [ "sw_ignition:1", "pot_battery:GND", "black", [ "v25", "h-35", "*", "v35" ] ],
+    [ "sw_ignition:3", "vcc_ign:VCC", "red", [ "v15", "*" ] ],
+    [ "sw_ignition:1", "gnd_ign:GND", "black", [ "v15", "*" ] ],
+    [ "esp:33", "sw_ignition:2", "orange", [ "h-70", "*", "v20" ] ],
 
-    [ "esp:23", "relay_engine:IN", "purple", [ "h120", "*", "h-45" ] ],
-    [ "esp:19", "relay_hazard:IN", "gold", [ "h135", "*", "h-45" ] ],
-    [ "esp:18", "relay_lock:IN", "blue", [ "h150", "*", "h-45" ] ],
-    [ "esp:2", "r_status:1", "green", [ "h165", "*", "h-20" ] ],
-    [ "r_status:2", "led_status:A", "green", [ "h0" ] ],
+    [ "sw_gps:3", "vcc_gps:VCC", "red", [ "v15", "*" ] ],
+    [ "sw_gps:1", "gnd_gps:GND", "black", [ "v15", "*" ] ],
+    [ "esp:25", "sw_gps:2", "cyan", [ "h-90", "*", "v20" ] ],
 
-    [ "esp:5V", "relay_lock:VCC", "red", [ "h-15", "v45", "h260", "*", "h-20" ] ],
-    [ "relay_lock:VCC", "relay_hazard:VCC", "red", [ "h-20", "*", "h-20" ] ],
-    [ "relay_hazard:VCC", "relay_engine:VCC", "red", [ "h-20", "*", "h-20" ] ],
-
-    [ "relay_engine:VCC", "relay_engine:COM", "red", [ "h-20", "v-40", "*", "h15" ] ],
-    [ "relay_engine:COM", "relay_hazard:COM", "red", [ "h15", "*", "h15" ] ],
-    [ "relay_hazard:COM", "relay_lock:COM", "red", [ "h15", "*", "h15" ] ],
-
-    [ "esp:GND.1", "relay_engine:GND", "black", [ "h90", "*", "h-35" ] ],
-    [ "relay_engine:GND", "relay_hazard:GND", "black", [ "h-35", "*", "h-35" ] ],
-    [ "relay_hazard:GND", "relay_lock:GND", "black", [ "h-35", "*", "h-35" ] ],
-
+    [ "esp:23", "relay_engine:IN", "purple", [ "h90", "*", "h-25" ] ],
+    [ "vcc_eng:VCC", "relay_engine:VCC", "red", [ "v10", "*" ] ],
+    [ "gnd_eng:GND", "relay_engine:GND", "black", [ "h10", "*" ] ],
+    [ "vcc_eng_com:VCC", "relay_engine:COM", "red", [ "h-10", "*" ] ],
     [ "relay_engine:NO", "r_engine:1", "purple", [ "h0" ] ],
     [ "r_engine:2", "led_engine:A", "purple", [ "h0" ] ],
+    [ "led_engine:C", "gnd_led_eng:GND", "black", [ "v10", "*" ] ],
+
+    [ "esp:19", "relay_hazard:IN", "gold", [ "h105", "*", "h-25" ] ],
+    [ "vcc_haz:VCC", "relay_hazard:VCC", "red", [ "v10", "*" ] ],
+    [ "gnd_haz:GND", "relay_hazard:GND", "black", [ "h10", "*" ] ],
+    [ "vcc_haz_com:VCC", "relay_hazard:COM", "red", [ "h-10", "*" ] ],
     [ "relay_hazard:NO", "r_hazard:1", "gold", [ "h0" ] ],
     [ "r_hazard:2", "led_hazard:A", "gold", [ "h0" ] ],
+    [ "led_hazard:C", "gnd_led_haz:GND", "black", [ "v10", "*" ] ],
+
+    [ "esp:18", "relay_lock:IN", "blue", [ "h120", "*", "h-25" ] ],
+    [ "vcc_lock:VCC", "relay_lock:VCC", "red", [ "v10", "*" ] ],
+    [ "gnd_lock:GND", "relay_lock:GND", "black", [ "h10", "*" ] ],
+    [ "vcc_lock_com:VCC", "relay_lock:COM", "red", [ "h-10", "*" ] ],
     [ "relay_lock:NO", "r_lock:1", "blue", [ "h0" ] ],
     [ "r_lock:2", "led_lock:A", "blue", [ "h0" ] ],
+    [ "led_lock:C", "gnd_led_lock:GND", "black", [ "v10", "*" ] ],
 
-    [ "led_engine:C", "led_hazard:C", "black", [ "v15", "h20", "*", "v15" ] ],
-    [ "led_hazard:C", "led_lock:C", "black", [ "v15", "h20", "*", "v15" ] ],
-    [ "led_lock:C", "led_status:C", "black", [ "v15", "h20", "*", "v15" ] ],
-    [ "led_status:C", "esp:GND.3", "black", [ "v35", "*", "h60" ] ],
+    [ "esp:2", "r_status:1", "green", [ "h135", "*", "h-20" ] ],
+    [ "r_status:2", "led_status:A", "green", [ "h0" ] ],
+    [ "led_status:C", "gnd_led_status:GND", "black", [ "v10", "*" ] ],
 
-    [ "esp:16", "logic1:D0", "cyan", [ "h12", "*", "h-15" ] ],
-    [ "esp:17", "logic1:D1", "cyan", [ "h20", "*", "h-22" ] ],
-    [ "esp:4", "logic1:D2", "orange", [ "h28", "*", "h-29" ] ],
-    [ "esp:5", "logic1:D3", "orange", [ "h36", "*", "h-36" ] ],
-    [ "esp:18", "logic1:D4", "blue", [ "h44", "*", "h-43" ] ],
-    [ "esp:19", "logic1:D5", "gold", [ "h52", "*", "h-50" ] ],
-    [ "esp:23", "logic1:D6", "purple", [ "h60", "*", "h-57" ] ],
-    [ "esp:2", "logic1:D7", "green", [ "h68", "*", "h-64" ] ],
-    [ "esp:GND.3", "logic1:GND", "black", [ "h76", "*", "h-71" ] ]
+    [ "esp:16", "logic1:D0", "cyan", [ "h15", "*", "h-15" ] ],
+    [ "esp:17", "logic1:D1", "cyan", [ "h25", "*", "h-25" ] ],
+    [ "esp:4", "logic1:D2", "orange", [ "h35", "*", "h-35" ] ],
+    [ "esp:5", "logic1:D3", "orange", [ "h45", "*", "h-45" ] ],
+    [ "relay_lock:IN", "logic1:D4", "blue", [ "h-25", "*", "h-55" ] ],
+    [ "relay_hazard:IN", "logic1:D5", "gold", [ "h-40", "*", "h-65" ] ],
+    [ "relay_engine:IN", "logic1:D6", "purple", [ "h-55", "*", "h-75" ] ],
+    [ "r_status:1", "logic1:D7", "green", [ "h-20", "*", "h-85" ] ],
+    [ "logic1:GND", "gnd_logic:GND", "black", [ "h-15", "*" ] ]
   ],
   "serialMonitor": {
     "display": "always",
