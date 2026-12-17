@@ -1,12 +1,16 @@
 using CarsharingMobile.Extensions;
 using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
-using Microsoft.Maui.Maps.Handlers;
 #if ANDROID
 using Android.Gms.Maps;
 using Android.Gms.Maps.Model;
 using Android.Graphics;
+using Microsoft.Maui.Maps.Handlers;
 using Object = Java.Lang.Object;
+#elif WINDOWS
+using CarsharingMobile.Platforms.Windows;
+using Microsoft.Maui.Controls.Maps;
+using Microsoft.Maui.Maps;
 #endif
 
 namespace CarsharingMobile;
@@ -20,7 +24,9 @@ public static class MauiProgram
         builder
             .UseMauiApp<App>()
             .UseMauiCommunityToolkit()
+#if !WINDOWS
             .UseMauiMaps()
+#endif
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -41,6 +47,14 @@ public static class MauiProgram
 
 #if ANDROID
         ConfigureAndroidMapHandlers();
+#elif WINDOWS
+        builder.ConfigureMauiHandlers(handlers =>
+        {
+            handlers.AddHandler(typeof(Microsoft.Maui.Controls.Maps.Map), typeof(WindowsStubMapHandler));
+            handlers.AddHandler(typeof(Pin), typeof(WindowsStubMapPinHandler));
+            handlers.AddHandler(typeof(CarPin), typeof(WindowsStubMapPinHandler));
+            handlers.AddHandler(typeof(Polygon), typeof(WindowsStubMapElementHandler));
+        });
 #endif
 
         return builder.Build();
