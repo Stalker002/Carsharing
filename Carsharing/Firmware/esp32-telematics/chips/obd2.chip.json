@@ -2,11 +2,11 @@
   "name": "OBD-II CANBus",
   "author": "Carsharing Telematics",
   "pins": [
+    "",
     "CANH",
     "CANL",
     "",
-    "+12V",
     "GND",
-    ""
+    "+12V"
   ]
 }

@@ -2,11 +2,11 @@
   "name": "CAN SN65HVD230",
   "author": "Carsharing Telematics",
   "pins": [
-    "CRX",
     "CTX",
+    "CRX",
     "3V3",
-    "GND",
+    "CANL",
     "CANH",
-    "CANL"
+    "GND"
   ]
 }

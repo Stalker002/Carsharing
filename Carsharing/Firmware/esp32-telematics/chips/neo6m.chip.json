@@ -2,12 +2,12 @@
   "name": "GPS NEO-6M",
   "author": "Carsharing Telematics",
   "pins": [
-    "TX",
     "RX",
+    "TX",
     "",
-    "VCC",
+    "",
     "GND",
-    ""
+    "VCC"
   ],
   "controls": [
     {

@@ -5,8 +5,8 @@
     "5V",
     "VDD",
     "GND",
-    "SIM_TXD",
+    "",
     "SIM_RXD",
-    ""
+    "SIM_TXD"
   ]
 }
