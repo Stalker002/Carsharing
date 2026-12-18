@@ -1,0 +1,10 @@
+{
+  "name": "LM2596 12V->5V",
+  "author": "Carsharing Telematics",
+  "pins": [
+    "IN+",
+    "IN-",
+    "OUT+",
+    "OUT-"
+  ]
+}

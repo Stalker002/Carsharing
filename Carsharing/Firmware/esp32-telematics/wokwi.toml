@@ -2,3 +2,47 @@
 version = 1
 firmware = ".pio/build/wokwi/firmware.bin"
 elf = ".pio/build/wokwi/firmware.elf"
+
+[[chip]]
+name = 'neo6m'
+binary = 'chips/neo6m.chip.wasm'
+
+[[chip]]
+name = 'sim800l'
+binary = 'chips/sim800l.chip.wasm'
+
+[[chip]]
+name = 'sn65hvd230'
+binary = 'chips/sn65hvd230.chip.wasm'
+
+[[chip]]
+name = 'obd2'
+binary = 'chips/obd2.chip.wasm'
+
+[[chip]]
+name = 'car_power'
+binary = 'chips/car_power.chip.wasm'
+
+[[chip]]
+name = 'lm2596'
+binary = 'chips/lm2596.chip.wasm'
+
+[[chip]]
+name = 'tp4056'
+binary = 'chips/tp4056.chip.wasm'
+
+[[chip]]
+name = 'bat18650'
+binary = 'chips/bat18650.chip.wasm'
+
+[[chip]]
+name = 'powerpath'
+binary = 'chips/powerpath.chip.wasm'
+
+[[chip]]
+name = 'bs01'
+binary = 'chips/bs01.chip.wasm'
+
+[[chip]]
+name = 'cap1000'
+binary = 'chips/cap1000.chip.wasm'

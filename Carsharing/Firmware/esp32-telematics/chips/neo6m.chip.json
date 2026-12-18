@@ -1,0 +1,17 @@
+{
+  "name": "GPS NEO-6M",
+  "author": "Carsharing Telematics",
+  "pins": [
+    "TX",
+    "RX",
+    "VCC",
+    "GND"
+  ],
+  "controls": [
+    {
+      "id": "fix",
+      "label": "GPS Fix (Satellites)",
+      "type": "boolean"
+    }
+  ]
+}

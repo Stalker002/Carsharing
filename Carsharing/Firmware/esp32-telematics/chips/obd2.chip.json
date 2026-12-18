@@ -1,0 +1,10 @@
+{
+  "name": "OBD-II Port",
+  "author": "Carsharing Telematics",
+  "pins": [
+    "CANH",
+    "CANL",
+    "+12V",
+    "GND"
+  ]
+}

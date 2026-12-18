@@ -1,0 +1,8 @@
+{
+  "name": "18650 Li-Ion",
+  "author": "Carsharing Telematics",
+  "pins": [
+    "B+",
+    "B-"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "TP4056",
+  "author": "Carsharing Telematics",
+  "pins": [
+    "IN+",
+    "IN-",
+    "OUT+",
+    "B+",
+    "B-",
+    "OUT-"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "CKCS BS01 5V",
+  "author": "Carsharing Telematics",
+  "pins": [
+    "IN+",
+    "IN-",
+    "OUT+",
+    ""
+  ]
+}

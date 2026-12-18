@@ -1,0 +1,8 @@
+{
+  "name": "+12V / Fuse 2A",
+  "author": "Carsharing Telematics",
+  "pins": [
+    "+12V",
+    "GND"
+  ]
+}
