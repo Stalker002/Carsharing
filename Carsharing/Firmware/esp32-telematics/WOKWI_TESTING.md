@@ -6,9 +6,10 @@
 
 - `platformio.ini` — добавлено окружение `[env:wokwi]` с флагом `-D WOKWI_SIM=1`.
 - `include/config.wokwi.h` — конфигурация для Wokwi (`Wokwi-GUEST`, `http://host.wokwi.internal:5007`, `ENGINE_RELAY_PIN = 23`, `RELAY_ACTIVE_LOW = 1`, `ENABLE_CAN = 0`, распиновка по схеме диплома: `GPS 16/17`, `SIM800 26/27`, `CAN 4/5`).
-- `wokwi.toml` — указывает на `.pio/build/wokwi/firmware.bin` и `.pio/build/wokwi/firmware.elf`.
-- `diagram.json` — электрическая схема стенда на базе `board-esp32-devkit-c-v4`.
-- `include/WokwiHarness.h`, `src/WokwiHarness.cpp` — тестовый стенд Wokwi (активен только при `WOKWI_SIM == 1`): имитирует NMEA-поток GPS в `TinyGPSPlus`, считывает физические переключатели стенда и дает консольные команды в Serial Monitor.
+- `wokwi.toml` — указывает на `.pio/build/wokwi/firmware.bin`, `.pio/build/wokwi/firmware.elf` и регистрирует 11 custom-чипов из папки `chips/` (`neo6m`, `sim800l`, `sn65hvd230`, `obd2`, `car_power`, `lm2596`, `tp4056`, `bat18650`, `powerpath`, `bs01`, `cap1000`).
+- `diagram.json` — полная электрическая схема дипломного устройства на базе `board-esp32-devkit-c-v4` со всеми узлами питания, связи и телеметрии.
+- `chips/` — Wokwi custom chips (`.chip.json` + `.chip.wasm`); `neo6m` передаёт реальный NMEA UART (`$GPRMC` / `$GPGGA`, 9600 бод) на `GPIO 16/17`, а `sim800l` отвечает `OK` по UART (`GPIO 26/27`).
+- `include/WokwiHarness.h`, `src/WokwiHarness.cpp` — тестовый стенд Wokwi (активен только при `WOKWI_SIM == 1`): автоматически уступает аппаратному UART-потоку `chip-neo6m` (а если фикс отключён в чипе, служит fallback-источником NMEA), считывает физические переключатели стенда и даёт консольные команды в Serial Monitor.
 - `tools/mock_telematics_server.py` — локальный mock-сервер `TelematicsService` на порту `5007` для сквозного тестирования HTTP-телеметрии, heartbeat и очереди команд.
 
 ## Схема подключений (`diagram.json`)
@@ -19,7 +20,11 @@
 | `relay_lock` (active-LOW) + синий LED | `GPIO 18` | Реле центрального замка (`LOCK_RELAY_PIN`, импульс 700 мс) |
 | `relay_hazard` (active-LOW) + желтый LED | `GPIO 19` | Реле аварийной сигнализации (`HAZARD_RELAY_PIN`, мигает 700 мс при lock/unlock) |
 | `relay_engine` (active-LOW) + красный LED | `GPIO 23` | Реле блокировки двигателя (`ENGINE_RELAY_PIN`) |
-| `pot_battery` | `GPIO 34` | Делитель напряжения АКБ `0..36.3 В` (`BATTERY_ADC_PIN`) |
+| `gps_neo6m` (`chip-neo6m`) | `GPIO 16 / 17` | GPS-модуль `NEO-6M` (`UART2`, 9600 бод, NMEA `$GPRMC/$GPGGA`, слайдер `fix`) |
+| `gsm_sim800l` (`chip-sim800l`) + `cap1000` | `GPIO 26 / 27` | GSM/GPRS-модем `SIM800L` (9600 бод, конденсатор `1000 мкФ`) |
+| `can_sn65hvd230` + `obd2` | `GPIO 4 / 5` | CAN-трансивер `SN65HVD230` (`CRX/CTX`) и шина `OBD-II` (`CANH/CANL`) |
+| `car_power` → `lm2596` → `tp4056` + `bat18650` → `powerpath` → `bs01` | `5V` | Цепь резервного питания диплома (`+12 В / Fuse 2A`, `12В→5В`, `Li-Ion 18650`, `1N5822 + P-MOSFET`, `CKCS BS01`) |
+| `r_div_100k` / `r_div_10k` + `pot_battery` | `GPIO 34` | Делитель АКБ `100 кОм / 10 кОм` (`0..36.3 В`) и ручная симуляция АЦП (`BATTERY_ADC_PIN`) |
 | `sw_ignition` | `GPIO 33` | Тумблер зажигания (только Wokwi-стенд) |
 | `sw_gps` | `GPIO 25` | Тумблер эмуляции GPS NMEA (только Wokwi-стенд) |
 | `btn_lock` | `GPIO 32` | Кнопка ручного теста ЦЗ (только Wokwi-стенд) |
