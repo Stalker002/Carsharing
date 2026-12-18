@@ -1,5 +1,5 @@
 {
-  "name": "SIM800L GSM",
+  "name": "SIM800L Modem",
   "author": "Carsharing Telematics",
   "pins": [
     "5V",

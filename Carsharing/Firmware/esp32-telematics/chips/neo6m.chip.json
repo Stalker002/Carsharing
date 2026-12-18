@@ -4,8 +4,10 @@
   "pins": [
     "TX",
     "RX",
+    "",
     "VCC",
-    "GND"
+    "GND",
+    ""
   ],
   "controls": [
     {

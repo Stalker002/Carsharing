@@ -1,10 +1,12 @@
 {
-  "name": "1N5822 + MOSFET",
+  "name": "1N5822+MOSFET",
   "author": "Carsharing Telematics",
   "pins": [
     "IN_5V",
     "BAT_5V",
+    "",
     "GND",
-    "VOUT"
+    "VOUT",
+    ""
   ]
 }

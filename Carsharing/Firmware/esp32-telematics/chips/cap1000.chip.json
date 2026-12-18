@@ -1,8 +1,12 @@
 {
-  "name": "1000uF Cap",
+  "name": "1000uF Filter",
   "author": "Carsharing Telematics",
   "pins": [
     "+",
-    "-"
+    "",
+    "",
+    "-",
+    "",
+    ""
   ]
 }
