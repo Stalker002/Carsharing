@@ -22,7 +22,7 @@
     { "type": "wokwi-gnd", "id": "gnd_gps", "top": 305, "left": -295, "attrs": {} },
 
     { "type": "wokwi-relay-module", "id": "relay_engine", "top": -85, "left": 305, "attrs": { "transistor": "pnp" } },
-    { "type": "wokwi-vcc", "id": "vcc_eng", "top": -125, "left": 255, "attrs": { "voltage": "5" } },
+    { "type": "wokwi-vcc", "id": "vcc_eng", "top": -125, "left": 225, "attrs": { "voltage": "5" } },
     { "type": "wokwi-gnd", "id": "gnd_eng", "top": -42, "left": 225, "attrs": {} },
     { "type": "wokwi-vcc", "id": "vcc_eng_com", "top": -35, "left": 440, "attrs": { "voltage": "5" } },
     { "type": "wokwi-resistor", "id": "r_engine", "top": -70, "left": 475, "attrs": { "value": "220" } },
@@ -30,7 +30,7 @@
     { "type": "wokwi-gnd", "id": "gnd_led_eng", "top": -30, "left": 600, "attrs": {} },
 
     { "type": "wokwi-relay-module", "id": "relay_hazard", "top": 45, "left": 305, "attrs": { "transistor": "pnp" } },
-    { "type": "wokwi-vcc", "id": "vcc_haz", "top": 5, "left": 255, "attrs": { "voltage": "5" } },
+    { "type": "wokwi-vcc", "id": "vcc_haz", "top": 5, "left": 225, "attrs": { "voltage": "5" } },
     { "type": "wokwi-gnd", "id": "gnd_haz", "top": 88, "left": 225, "attrs": {} },
     { "type": "wokwi-vcc", "id": "vcc_haz_com", "top": 95, "left": 440, "attrs": { "voltage": "5" } },
     { "type": "wokwi-resistor", "id": "r_hazard", "top": 60, "left": 475, "attrs": { "value": "220" } },
@@ -38,7 +38,7 @@
     { "type": "wokwi-gnd", "id": "gnd_led_haz", "top": 100, "left": 600, "attrs": {} },
 
     { "type": "wokwi-relay-module", "id": "relay_lock", "top": 175, "left": 305, "attrs": { "transistor": "pnp" } },
-    { "type": "wokwi-vcc", "id": "vcc_lock", "top": 135, "left": 255, "attrs": { "voltage": "5" } },
+    { "type": "wokwi-vcc", "id": "vcc_lock", "top": 135, "left": 225, "attrs": { "voltage": "5" } },
     { "type": "wokwi-gnd", "id": "gnd_lock", "top": 218, "left": 225, "attrs": {} },
     { "type": "wokwi-vcc", "id": "vcc_lock_com", "top": 225, "left": 440, "attrs": { "voltage": "5" } },
     { "type": "wokwi-resistor", "id": "r_lock", "top": 190, "left": 475, "attrs": { "value": "220" } },
@@ -104,7 +104,7 @@
     [ "r_lock:2", "led_lock:A", "blue", [ "h0" ] ],
     [ "led_lock:C", "gnd_led_lock:GND", "black", [ "v10", "*" ] ],
 
-    [ "esp:2", "r_status:1", "green", [ "h140", "*", "h-20" ] ],
+    [ "esp:2", "r_status:1", "green", [ "h100", "*", "h-275" ] ],
     [ "r_status:2", "led_status:A", "green", [ "h0" ] ],
     [ "led_status:C", "gnd_led_status:GND", "black", [ "v10", "*" ] ],
 
