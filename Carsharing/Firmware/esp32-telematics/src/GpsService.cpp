@@ -12,7 +12,14 @@ void GpsService::begin() {
 void GpsService::update() {
 #if ENABLE_GPS
     while (serial_.available() > 0) {
-        gps_.encode(serial_.read());
+        const int ch = serial_.read();
+#if WOKWI_SIM
+        hardwareUartActive_ = true;
+        if (!wokwiStreamEnabled_) {
+            continue;
+        }
+#endif
+        gps_.encode(ch);
     }
 #endif
 }

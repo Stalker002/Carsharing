@@ -35,9 +35,10 @@ void WokwiHarness::begin(VehicleState& vehicle) {
 void WokwiHarness::update(AppController& app, GpsService& gps, VehicleIo& io, VehicleState& vehicle) {
     pollSwitches(gps, io, vehicle);
     pollSerial(app, gps, io, vehicle);
+    gps.setWokwiStreamEnabled(gpsSimActive_);
 
     const unsigned long now = millis();
-    if (gpsSimActive_ && now - lastNmeaFeedAt_ >= 1000UL) {
+    if (gpsSimActive_ && !gps.hasHardwareUartActivity() && now - lastNmeaFeedAt_ >= 1000UL) {
         lastNmeaFeedAt_ = now;
         feedSimulatedNmea(gps, vehicle);
     }
@@ -66,7 +67,8 @@ void WokwiHarness::pollSwitches(GpsService& gps, VehicleIo& io, VehicleState& ve
     if (gpsSwState != lastGpsSwitch_) {
         lastGpsSwitch_ = gpsSwState;
         gpsSimActive_ = (gpsSwState == HIGH);
-        Serial.printf("[WOKWI] GPS fix simulation -> %s\n", gpsSimActive_ ? "ON" : "OFF");
+        gps.setWokwiStreamEnabled(gpsSimActive_);
+        Serial.printf("[WOKWI] GPS fix stream -> %s\n", gpsSimActive_ ? "ON" : "OFF");
     }
 
     const int btnState = digitalRead(WOKWI_LOCK_BTN_PIN);
@@ -129,10 +131,12 @@ void WokwiHarness::handleCommandLine(const String& line, AppController& app, Gps
         Serial.println("[WOKWI] Hazard relay OFF");
     } else if (line == "gps on") {
         gpsSimActive_ = true;
-        Serial.println("[WOKWI] GPS NMEA simulation ON");
+        gps.setWokwiStreamEnabled(true);
+        Serial.println("[WOKWI] GPS NMEA stream ON");
     } else if (line == "gps off") {
         gpsSimActive_ = false;
-        Serial.println("[WOKWI] GPS NMEA simulation OFF");
+        gps.setWokwiStreamEnabled(false);
+        Serial.println("[WOKWI] GPS NMEA stream OFF");
     } else if (line.startsWith("can ")) {
         float speed = 0.0f;
         float fuel = 50.0f;

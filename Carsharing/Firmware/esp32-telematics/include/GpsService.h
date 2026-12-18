@@ -12,6 +12,8 @@ public:
     void update();
 #if WOKWI_SIM
     void feedChar(char c);
+    void setWokwiStreamEnabled(bool enabled) { wokwiStreamEnabled_ = enabled; }
+    bool hasHardwareUartActivity() const { return hardwareUartActive_; }
 #endif
     GpsSnapshot snapshot();
     bool enabled() const;
@@ -21,6 +23,10 @@ public:
 private:
     TinyGPSPlus gps_;
     HardwareSerial serial_ { 2 };
+#if WOKWI_SIM
+    bool wokwiStreamEnabled_ = true;
+    bool hardwareUartActive_ = false;
+#endif
     double lastLat_ = 0.0;
     double lastLon_ = 0.0;
     bool hasLastLocation_ = false;
