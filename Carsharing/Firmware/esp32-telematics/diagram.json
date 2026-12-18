@@ -39,7 +39,7 @@
     { "type": "wokwi-gnd", "id": "gnd_lm_out", "top": 620, "left": -745, "attrs": {} },
     { "type": "chip-tp4056", "id": "tp4056", "top": 545, "left": -660, "attrs": {} },
     { "type": "wokwi-gnd", "id": "gnd_tp", "top": 620, "left": -705, "attrs": {} },
-    { "type": "wokwi-gnd", "id": "gnd_tp_out", "top": 610, "left": -510, "attrs": {} },
+    { "type": "wokwi-gnd", "id": "gnd_tp_out", "top": 615, "left": -505, "attrs": {} },
     { "type": "chip-bat18650", "id": "bat18650", "top": 710, "left": -645, "attrs": {} },
     { "type": "wokwi-gnd", "id": "gnd_bat", "top": 765, "left": -465, "attrs": {} },
     { "type": "chip-powerpath", "id": "powerpath", "top": 545, "left": -395, "attrs": {} },
@@ -47,56 +47,45 @@
     { "type": "chip-bs01", "id": "bs01", "top": 545, "left": -155, "attrs": {} },
     { "type": "wokwi-gnd", "id": "gnd_bs", "top": 620, "left": -185, "attrs": {} },
 
-    { "type": "wokwi-relay-module", "id": "relay_engine", "top": -85, "left": 335, "attrs": { "transistor": "pnp" } },
-    { "type": "wokwi-vcc", "id": "vcc_eng", "top": -115, "left": 285, "attrs": { "voltage": "5" } },
-    { "type": "wokwi-gnd", "id": "gnd_eng", "top": -35, "left": 285, "attrs": {} },
-    { "type": "wokwi-vcc", "id": "vcc_eng_com", "top": -35, "left": 470, "attrs": { "voltage": "5" } },
-    { "type": "wokwi-resistor", "id": "r_engine", "top": -70, "left": 505, "attrs": { "value": "220" } },
-    { "type": "wokwi-led", "id": "led_engine", "top": -95, "left": 590, "attrs": { "color": "red", "label": "ENGINE (GPIO23)" } },
-    { "type": "wokwi-gnd", "id": "gnd_led_eng", "top": -30, "left": 630, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay_engine", "top": -95, "left": 330, "attrs": { "transistor": "pnp" } },
+    { "type": "wokwi-vcc", "id": "vcc_eng", "top": -125, "left": 270, "attrs": { "voltage": "5" } },
+    { "type": "wokwi-gnd", "id": "gnd_eng", "top": -40, "left": 255, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc_eng_com", "top": -45, "left": 465, "attrs": { "voltage": "5" } },
+    { "type": "wokwi-resistor", "id": "r_engine", "top": -80, "left": 500, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led_engine", "top": -105, "left": 585, "attrs": { "color": "red", "label": "ENGINE (GPIO23)" } },
+    { "type": "wokwi-gnd", "id": "gnd_led_eng", "top": -40, "left": 625, "attrs": {} },
 
-    { "type": "wokwi-relay-module", "id": "relay_hazard", "top": 45, "left": 335, "attrs": { "transistor": "pnp" } },
-    { "type": "wokwi-vcc", "id": "vcc_haz", "top": 15, "left": 285, "attrs": { "voltage": "5" } },
-    { "type": "wokwi-gnd", "id": "gnd_haz", "top": 95, "left": 285, "attrs": {} },
-    { "type": "wokwi-vcc", "id": "vcc_haz_com", "top": 95, "left": 470, "attrs": { "voltage": "5" } },
-    { "type": "wokwi-resistor", "id": "r_hazard", "top": 60, "left": 505, "attrs": { "value": "220" } },
-    { "type": "wokwi-led", "id": "led_hazard", "top": 35, "left": 590, "attrs": { "color": "yellow", "label": "HAZARD (GPIO19)" } },
-    { "type": "wokwi-gnd", "id": "gnd_led_haz", "top": 100, "left": 630, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay_hazard", "top": 40, "left": 330, "attrs": { "transistor": "pnp" } },
+    { "type": "wokwi-vcc", "id": "vcc_haz", "top": 10, "left": 270, "attrs": { "voltage": "5" } },
+    { "type": "wokwi-gnd", "id": "gnd_haz", "top": 105, "left": 255, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc_haz_com", "top": 90, "left": 465, "attrs": { "voltage": "5" } },
+    { "type": "wokwi-resistor", "id": "r_hazard", "top": 55, "left": 500, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led_hazard", "top": 30, "left": 585, "attrs": { "color": "yellow", "label": "HAZARD (GPIO19)" } },
+    { "type": "wokwi-gnd", "id": "gnd_led_haz", "top": 95, "left": 625, "attrs": {} },
 
-    { "type": "wokwi-relay-module", "id": "relay_lock", "top": 175, "left": 335, "attrs": { "transistor": "pnp" } },
-    { "type": "wokwi-vcc", "id": "vcc_lock", "top": 145, "left": 285, "attrs": { "voltage": "5" } },
-    { "type": "wokwi-gnd", "id": "gnd_lock", "top": 225, "left": 285, "attrs": {} },
-    { "type": "wokwi-vcc", "id": "vcc_lock_com", "top": 205, "left": 465, "attrs": { "voltage": "5" } },
-    { "type": "wokwi-resistor", "id": "r_lock", "top": 190, "left": 505, "attrs": { "value": "220" } },
-    { "type": "wokwi-led", "id": "led_lock", "top": 165, "left": 590, "attrs": { "color": "blue", "label": "LOCK PULSE (GPIO18)" } },
-    { "type": "wokwi-gnd", "id": "gnd_led_lock", "top": 230, "left": 630, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay_lock", "top": 175, "left": 330, "attrs": { "transistor": "pnp" } },
+    { "type": "wokwi-vcc", "id": "vcc_lock", "top": 150, "left": 270, "attrs": { "voltage": "5" } },
+    { "type": "wokwi-gnd", "id": "gnd_lock", "top": 240, "left": 255, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc_lock_com", "top": 225, "left": 465, "attrs": { "voltage": "5" } },
+    { "type": "wokwi-resistor", "id": "r_lock", "top": 190, "left": 500, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led_lock", "top": 165, "left": 585, "attrs": { "color": "blue", "label": "LOCK PULSE (GPIO18)" } },
+    { "type": "wokwi-gnd", "id": "gnd_led_lock", "top": 230, "left": 625, "attrs": {} },
 
-    { "type": "wokwi-resistor", "id": "r_status", "top": 325, "left": 505, "attrs": { "value": "220" } },
-    { "type": "wokwi-led", "id": "led_status", "top": 300, "left": 590, "attrs": { "color": "green", "label": "ONLINE (GPIO2)" } },
-    { "type": "wokwi-gnd", "id": "gnd_led_status", "top": 365, "left": 630, "attrs": {} },
+    { "type": "chip-neo6m", "id": "gps_neo6m", "top": 310, "left": 350, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc_gps_mod", "top": 285, "left": 515, "attrs": { "voltage": "3.3" } },
+    { "type": "wokwi-gnd", "id": "gnd_gps_mod", "top": 355, "left": 535, "attrs": {} },
 
-    { "type": "chip-neo6m", "id": "gps_neo6m", "top": 415, "left": 360, "attrs": {} },
-    { "type": "wokwi-vcc", "id": "vcc_gps_mod", "top": 380, "left": 530, "attrs": { "voltage": "3.3" } },
-    { "type": "wokwi-gnd", "id": "gnd_gps_mod", "top": 445, "left": 555, "attrs": {} },
+    { "type": "chip-sn65hvd230", "id": "can_sn65hvd230", "top": 430, "left": 350, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc_can", "top": 515, "left": 400, "attrs": { "voltage": "3.3" } },
+    { "type": "wokwi-gnd", "id": "gnd_can", "top": 395, "left": 515, "attrs": {} },
 
-    { "type": "chip-sn65hvd230", "id": "can_sn65hvd230", "top": 540, "left": 360, "attrs": {} },
-    { "type": "wokwi-vcc", "id": "vcc_can", "top": 625, "left": 410, "attrs": { "voltage": "3.3" } },
-    { "type": "wokwi-gnd", "id": "gnd_can", "top": 495, "left": 530, "attrs": {} },
+    { "type": "chip-obd2", "id": "obd2", "top": 430, "left": 600, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc_obd", "top": 395, "left": 770, "attrs": { "voltage": "12" } },
+    { "type": "wokwi-gnd", "id": "gnd_obd", "top": 485, "left": 770, "attrs": {} },
 
-    { "type": "chip-obd2", "id": "obd2", "top": 540, "left": 610, "attrs": {} },
-    { "type": "wokwi-vcc", "id": "vcc_obd", "top": 505, "left": 780, "attrs": { "voltage": "12" } },
-    { "type": "wokwi-gnd", "id": "gnd_obd", "top": 595, "left": 780, "attrs": {} },
-
-    {
-      "type": "wokwi-logic-analyzer",
-      "id": "logic1",
-      "top": 675,
-      "left": 360,
-      "attrs": {
-        "channelNames": "GPS_RX(16),GPS_TX(17),CAN_RX(4),CAN_TX(5),LOCK(18),HAZARD(19),ENGINE(23),STATUS(2)"
-      }
-    },
-    { "type": "wokwi-gnd", "id": "gnd_logic", "top": 790, "left": 305, "attrs": {} }
+    { "type": "wokwi-resistor", "id": "r_status", "top": 570, "left": 350, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led_status", "top": 545, "left": 435, "attrs": { "color": "green", "label": "ONLINE (GPIO2)" } },
+    { "type": "wokwi-gnd", "id": "gnd_led_status", "top": 610, "left": 475, "attrs": {} }
   ],
   "connections": [
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
@@ -105,7 +94,7 @@
 
     [ "car_power:GND", "gnd_car:GND", "black", [ "h15", "*" ] ],
     [ "car_power:+12V", "r_div_100k:1", "red", [ "h-25", "v-370", "*" ] ],
-    [ "car_power:+12V", "lm2596:IN+", "red", [ "h-25", "*", "h-25" ] ],
+    [ "car_power:+12V", "lm2596:IN+", "red", [ "h-25", "v395", "*" ] ],
 
     [ "r_div_100k:2", "r_div_10k:1", "orange", [ "h0" ] ],
     [ "r_div_10k:2", "gnd_div:GND", "black", [ "h10", "*" ] ],
@@ -148,7 +137,7 @@
     [ "powerpath:VOUT", "bs01:IN+", "red", [ "h0" ] ],
     [ "bs01:IN-", "gnd_bs:GND", "black", [ "h-15", "*" ] ],
 
-    [ "esp:23", "relay_engine:IN", "purple", [ "h110", "*", "h-25" ] ],
+    [ "esp:23", "relay_engine:IN", "purple", [ "h55", "*", "h-25" ] ],
     [ "vcc_eng:VCC", "relay_engine:VCC", "red", [ "v10", "*" ] ],
     [ "gnd_eng:GND", "relay_engine:GND", "black", [ "h10", "*" ] ],
     [ "vcc_eng_com:VCC", "relay_engine:COM", "red", [ "h-10", "*" ] ],
@@ -156,7 +145,7 @@
     [ "r_engine:2", "led_engine:A", "purple", [ "h0" ] ],
     [ "led_engine:C", "gnd_led_eng:GND", "black", [ "v10", "*" ] ],
 
-    [ "esp:19", "relay_hazard:IN", "gold", [ "h120", "*", "h-25" ] ],
+    [ "esp:19", "relay_hazard:IN", "gold", [ "h75", "*", "h-25" ] ],
     [ "vcc_haz:VCC", "relay_hazard:VCC", "red", [ "v10", "*" ] ],
     [ "gnd_haz:GND", "relay_hazard:GND", "black", [ "h10", "*" ] ],
     [ "vcc_haz_com:VCC", "relay_hazard:COM", "red", [ "h-10", "*" ] ],
@@ -164,7 +153,7 @@
     [ "r_hazard:2", "led_hazard:A", "gold", [ "h0" ] ],
     [ "led_hazard:C", "gnd_led_haz:GND", "black", [ "v10", "*" ] ],
 
-    [ "esp:18", "relay_lock:IN", "blue", [ "h130", "*", "h-25" ] ],
+    [ "esp:18", "relay_lock:IN", "blue", [ "h95", "*", "h-25" ] ],
     [ "vcc_lock:VCC", "relay_lock:VCC", "red", [ "v10", "*" ] ],
     [ "gnd_lock:GND", "relay_lock:GND", "black", [ "h10", "*" ] ],
     [ "vcc_lock_com:VCC", "relay_lock:COM", "red", [ "h-10", "*" ] ],
@@ -172,17 +161,13 @@
     [ "r_lock:2", "led_lock:A", "blue", [ "h0" ] ],
     [ "led_lock:C", "gnd_led_lock:GND", "black", [ "v10", "*" ] ],
 
-    [ "esp:2", "r_status:1", "green", [ "h85", "v165", "*" ] ],
-    [ "r_status:2", "led_status:A", "green", [ "h0" ] ],
-    [ "led_status:C", "gnd_led_status:GND", "black", [ "v10", "*" ] ],
-
-    [ "esp:16", "gps_neo6m:TX", "cyan", [ "h15", "*", "h-25" ] ],
-    [ "esp:17", "gps_neo6m:RX", "cyan", [ "h25", "*", "h-25" ] ],
+    [ "esp:17", "gps_neo6m:RX", "cyan", [ "h15", "*", "h-35" ] ],
+    [ "esp:16", "gps_neo6m:TX", "cyan", [ "h15", "*", "h-50" ] ],
     [ "vcc_gps_mod:VCC", "gps_neo6m:VCC", "red", [ "h-10", "*" ] ],
     [ "gps_neo6m:GND", "gnd_gps_mod:GND", "black", [ "h15", "*" ] ],
 
-    [ "esp:4", "can_sn65hvd230:CRX", "orange", [ "h35", "*", "h-25" ] ],
-    [ "esp:5", "can_sn65hvd230:CTX", "orange", [ "h45", "*", "h-25" ] ],
+    [ "esp:5", "can_sn65hvd230:CTX", "orange", [ "h15", "*", "h-75" ] ],
+    [ "esp:4", "can_sn65hvd230:CRX", "orange", [ "h15", "*", "h-60" ] ],
     [ "can_sn65hvd230:3V3", "vcc_can:VCC", "red", [ "v50", "*" ] ],
     [ "can_sn65hvd230:GND", "gnd_can:GND", "black", [ "h15", "*" ] ],
 
@@ -191,15 +176,9 @@
     [ "vcc_obd:VCC", "obd2:+12V", "red", [ "h-10", "*" ] ],
     [ "obd2:GND", "gnd_obd:GND", "black", [ "h15", "*" ] ],
 
-    [ "esp:16", "logic1:D0", "cyan", [ "h15", "*", "h-15" ] ],
-    [ "esp:17", "logic1:D1", "cyan", [ "h25", "*", "h-25" ] ],
-    [ "esp:4", "logic1:D2", "orange", [ "h35", "*", "h-35" ] ],
-    [ "esp:5", "logic1:D3", "orange", [ "h45", "*", "h-45" ] ],
-    [ "esp:18", "logic1:D4", "blue", [ "h55", "*", "h-85" ] ],
-    [ "esp:19", "logic1:D5", "gold", [ "h65", "*", "h-75" ] ],
-    [ "esp:23", "logic1:D6", "purple", [ "h75", "*", "h-65" ] ],
-    [ "esp:2", "logic1:D7", "green", [ "h85", "*", "h-55" ] ],
-    [ "logic1:GND", "gnd_logic:GND", "black", [ "h-15", "*" ] ]
+    [ "esp:2", "r_status:1", "green", [ "h15", "v410", "*" ] ],
+    [ "r_status:2", "led_status:A", "green", [ "h0" ] ],
+    [ "led_status:C", "gnd_led_status:GND", "black", [ "v10", "*" ] ]
   ],
   "serialMonitor": {
     "display": "always",
